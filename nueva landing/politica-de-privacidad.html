@@ -36,7 +36,7 @@ header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)
 .pv .h{margin:16px 0 0}.hl{background:linear-gradient(transparent 58%,rgba(217,84,30,.4) 58%) 0 0/0 100% no-repeat;animation:hl .9s .35s ease-out forwards;padding:0 .06em;margin:0 -.06em}@keyframes hl{to{background-size:100% 100%}}
 .pv .l{font-size:21px;color:#3d3a35;max-width:42ch;margin:26px 0 20px}
 .mt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.mt span{border:1.5px solid var(--ink);border-radius:99px;padding:5px 14px;font-size:14.5px;font-weight:560;background:var(--w)}
-.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.cta .hw{transform:rotate(-4deg)}
+.cta{display:flex;gap:16px;flex-wrap:nowrap;align-items:center}.cta .hw{flex:1 1 auto;min-width:0;font-size:clamp(19px,1.6vw,23px);line-height:1.06;transform:rotate(-3deg)}
 .rcp{position:relative;background:#fff;padding:32px 30px 44px;max-width:460px;margin-left:auto;transform:rotate(2deg);box-shadow:0 18px 40px rgba(17,17,17,.18);font:500 15px/1.4 Inter,system-ui,sans-serif;color:#1c1b19}
 .rcp::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:conic-gradient(from 135deg at top,#0000,#fff 1deg 90deg,#0000 91deg) 0 0/16px 8px}
 .rcp h3{text-align:center;font-size:13px;letter-spacing:.14em;font-weight:700;margin-bottom:4px}.rcp small{display:block;text-align:center;color:#8a8377;margin-bottom:12px}
@@ -93,10 +93,60 @@ header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)
 footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:14px}.fr{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.mfo{display:inline-flex;align-items:center;gap:8px;color:#f3eee3;font-weight:600}
 @media(max-width:1100px){.dn{display:none}}
 @media(max-width:1000px){.nv nav{display:none}.sec{padding:60px 0}.pvg,.pnl,.dp,.dg,.ct{grid-template-columns:minmax(0,1fr);gap:34px}.pvg>*{min-width:0}.pv{min-height:0;padding:34px 0 26px}.pv-jump{margin-top:30px;gap:12px 20px;font-size:12.5px}.rcp{width:100%;max-width:420px;margin:0 auto;transform:rotate(1.2deg);padding:26px 22px 36px;font-size:15px}.sm{grid-template-columns:1fr}.gf{position:static}.pnl{padding:24px 22px}}
-@media(max-width:640px){.pv-note{display:none}.sp b{width:44px;height:44px;font-size:17px}.sp::before{top:21px}.dt{top:15px}.sp button{font-size:12.5px;padding:0 2px}.dr{grid-template-columns:1fr}.ac>div{padding-right:0}.pv .l{font-size:19px}.rt b{font-size:28px}}
+@media(max-width:640px){.pv-note{display:none}.sp b{width:44px;height:44px;font-size:17px}.sp::before{top:21px}.dt{top:15px}.sp button{font-size:12.5px;padding:0 2px}.dr{grid-template-columns:1fr}.ac>div{padding-right:0}.pv .l{font-size:19px}.rt b{font-size:28px}.cta{flex-wrap:wrap;gap:10px}.cta .hw{order:-1;flex:0 0 100%;max-width:26ch}}
 @media(prefers-reduced-motion:reduce){.hl{animation:none;background-size:100% 100%}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.lv,.dt,.mtr i{transition:none}}
 
 </style><link rel="stylesheet" href="zf-shared.css"><link rel="stylesheet" href="zf-legal.css">
+<style>
+/* hero: cifrado en vivo */
+.pvg{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.pv .h{font-size:clamp(46px,6.6vw,104px)}
+.tl{position:relative;width:100%;max-width:500px;margin-left:auto;background:var(--w);color:var(--ink);border:1.5px solid var(--ink);border-radius:24px;padding:26px 24px 18px;box-shadow:9px 9px 0 var(--or)}
+.tl::before{content:"";position:absolute;top:-13px;left:50%;width:74px;height:20px;background:var(--or);opacity:.9;transform:translateX(-50%) rotate(-3deg)}
+.tl-h b{display:block;font-size:21px;letter-spacing:-.015em}.tl-h small{color:var(--mut);font-size:14px}
+.tl-f{display:flex;gap:10px;margin:14px 0 8px}
+.tl-f input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.tl-f .btn{min-height:46px;padding:0 22px}
+.tl-rows{position:relative;margin:6px 0 0;--f:0;padding:0;list-style:none}
+.tl-rows::before{content:"";position:absolute;left:16px;top:20px;bottom:20px;width:3px;background:var(--ln)}
+.tl-rows::after{content:"";position:absolute;left:16px;top:20px;width:3px;height:calc((100% - 40px)*var(--f));background:var(--or);transition:height .6s}
+.st{position:relative;z-index:1;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:9px 0;opacity:.45;transition:opacity .4s}
+.st.on,.st.is-done{opacity:1}
+.st .n{width:34px;height:34px;border-radius:50%;background:var(--cr);border:2px solid var(--ln);display:grid;place-items:center;font-weight:700;font-size:14px;transition:.3s}
+.st.on .n,.st.is-done .n{background:var(--or);border-color:var(--or);color:#fff}
+.st.on .n{box-shadow:0 0 0 5px rgba(217,84,30,.14)}
+.st.is-done .n{font-size:0}.st.is-done .n::after{content:"✓";font-size:13px;line-height:1}
+.st h4{margin:5px 0 7px;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:8px}
+.st small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.scr{background:#fff;color:#3d3a35;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all;min-height:40px;transition:border-color .3s,box-shadow .3s}
+.scr.pl{font:500 17px/1.35 'Bricolage Grotesque',system-ui,sans-serif;word-break:normal;overflow-wrap:anywhere}.scr.enc{color:var(--or)}
+.st.on .scr.enc{border-color:var(--or);box-shadow:0 0 0 3px rgba(217,84,30,.1)}
+.st.on .scr.enc::after{content:"▍";margin-left:2px;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.lkm{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.lkm svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.lkm rect{fill:currentColor}.lkm .sh{transition:transform .35s;transform-origin:8px 11px}
+.lkm.idle .sh{transform:translateY(-3px) rotate(-28deg)}.lkm.shut{background:var(--or);border-color:var(--or);color:#fff}
+.np{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px dashed var(--ln);border-radius:14px;background:var(--cr);color:var(--mut);transition:.4s;font-size:13.5px;line-height:1.35}
+.np svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.np b{display:block;color:var(--ink);font-size:15.5px}
+.np.on{border-style:solid;border-color:var(--or);color:var(--ink);background:rgba(217,84,30,.07)}
+.tl-note{font-size:12.5px;color:var(--mut);text-align:center;margin-top:8px}.tl-note a{color:var(--ink);border-bottom:1.5px solid var(--or)}
+/* sección explicativa */
+.cf .eb .hw{color:var(--or)}
+.cf-lead{font-size:clamp(19px,1.8vw,24px);line-height:1.38;color:#cfc9bd;max-width:54ch;margin:-6px 0 48px}.cf-lead b{color:var(--cr);font-weight:600}
+.cf-steps{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 56px;padding:0;list-style:none}
+.cf-steps li{border-top:3px solid #4a4741;padding:18px 22px 0 0}.cf-steps li:nth-child(5){border-color:var(--or)}
+.cf-steps small{display:block;font-weight:700;font-size:12.5px;letter-spacing:.12em;color:var(--or);margin-bottom:8px}
+.cf-steps h3{font-size:24px;letter-spacing:-.025em;font-weight:580;margin-bottom:8px;line-height:1.05}.cf-steps p{color:#cfc9bd;font-size:15.5px;line-height:1.45}
+.cf-two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cf-two>div{background:var(--w);color:var(--ink);border:1.5px solid var(--ink);border-radius:20px;padding:26px 26px 16px;box-shadow:6px 6px 0 var(--or)}
+.cf-two h3{font-size:26px;letter-spacing:-.02em;font-weight:600;margin-bottom:4px}.cf-two .sub{font-size:15px;color:var(--mut);margin-bottom:8px}
+.cf-two li{display:grid;grid-template-columns:26px 1fr;padding:9px 0;border-top:1.5px dashed var(--ln);line-height:1.38;font-size:16.5px}
+.cf-two li::before{content:"✓";color:#3f9d62;font-weight:800}.cf-two .no li::before{content:"✕";color:#d2432a}
+.cf-ex{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;border:1.5px solid var(--cr);border-radius:18px;padding:22px 26px;color:#cfc9bd}.cf-ex b{color:var(--cr)}
+.cf-gl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.cf-gl>div{border-top:1.5px solid var(--cr);padding-top:16px}.cf-gl h4{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}.cf-gl p{color:#cfc9bd;font-size:16.5px}
+@media(max-width:1000px){.pvg{grid-template-columns:minmax(0,1fr)}.pv .h{font-size:clamp(46px,12vw,92px)}.tl{max-width:none}.cf-steps{grid-template-columns:1fr 1fr;gap:34px 0}.cf-two,.cf-gl,.cf-ex{grid-template-columns:1fr}}
+@media(max-width:560px){.cf-steps{grid-template-columns:1fr}.tl{padding:22px 18px 16px}.tl-f .btn{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){.st,.st .n,.lkm,.lkm .sh,.np,.tl-rows::after{transition:none}.st.on .scr.enc::after{animation:none}}
+</style>
 </head><body>
 <div id="pg"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -108,25 +158,45 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <nav class="zf-nav" aria-label="Principal"><a href="ventas.html">Inicio</a><a href="politica-de-privacidad.html" aria-current="page">Políticas</a><a href="terminos-y-condiciones.html">Términos y condiciones</a></nav>
 <a class="zf-cta wa" href="#">Escríbenos</a>
 </div></header>
-<nav class="dn" aria-label="Secciones"><a href="#top" data-t="Inicio"></a><a href="#viaje" data-t="El viaje"></a><a href="#casos" data-t="Casos reales"></a><a href="#datos" data-t="Tus datos"></a><a href="#semaforo" data-t="Semáforo"></a><a href="#google" data-t="Google Calendar"></a><a href="#derechos" data-t="Tus derechos"></a><a href="#pqr" data-t="Preguntas"></a><a href="#letra" data-t="La letra completa"></a><a href="#contacto" data-t="Contacto"></a></nav>
+<nav class="dn" aria-label="Secciones"><a href="#top" data-t="Inicio"></a><a href="#cifrado" data-t="Cifrado"></a><a href="#viaje" data-t="El viaje"></a><a href="#casos" data-t="Casos reales"></a><a href="#datos" data-t="Tus datos"></a><a href="#semaforo" data-t="Semáforo"></a><a href="#google" data-t="Google Calendar"></a><a href="#derechos" data-t="Tus derechos"></a><a href="#pqr" data-t="Preguntas"></a><a href="#letra" data-t="La letra completa"></a><a href="#contacto" data-t="Contacto"></a></nav>
 <main id="top">
 <section class="pv"><div class="pv-body"><div class="wrap pvg"><div>
 <span class="tag">POLÍTICA DE PRIVACIDAD</span>
 <h1 class="h">Tus datos, <span class="hl">sin misterio.</span></h1>
 <p class="l">Qué datos tocamos, para qué, por cuánto tiempo y cómo mandas tú sobre ellos. Aplica a ZIFRO y a todo lo que hace tu IA.</p>
-<div class="mt"><span>Actualizada: 10 de noviembre de 2026</span><span>Google Calendar</span><span>Ley 1581 de 2012</span></div>
+<div class="mt"><span>Actualizada: 2 de diciembre de 2026</span><span>Cifrado TLS 1.2+</span><span>Nadie lee tus chats</span><span>Ley 1581 de 2012</span></div>
 <div class="cta"><a class="btn b1" href="#derechos">Ejercer mis derechos</a><span class="hw">te lo explicamos con peras y manzanas</span></div></div>
-<div class="pv-right"><div class="rcp"><span class="tag">SIN LETRA CHIQUITA</span><h3>RECIBO DE PRIVACIDAD</h3><small>N.º 0001 · ZIFRO S.A.S.</small>
-<div class="rr"><span>Nombre y correo</span><i></i><b>tu cuenta</b></div>
-<div class="rr"><span>Chats de tus clientes</span><i></i><b>solo atenderlos</b></div>
-<div class="rr"><span>Venta de datos</span><i></i><b>$0 · nunca</b></div>
-<div class="rr"><span>Entrenar IA ajena</span><i></i><b>nunca</b></div>
-<div class="rr"><span>Borrar tus datos</span><i></i><b>cuando pidas</b></div>
-<div class="rt"><span>TOTAL DE SORPRESAS</span><b>0</b></div></div>
-<div class="pv-note"><span class="hw">borrar es tu derecho.</span></div></div>
+<div class="pv-right"><div class="tl" id="tl">
+<div class="tl-h"><b>Así viaja tu mensaje</b><small>Escribe algo y míralo cifrarse.</small></div>
+<form class="tl-f" id="cff"><input id="cfi" type="text" maxlength="60" value="Hola, ¿tienen cupo para hoy?" autocomplete="off" aria-label="Tu mensaje de prueba"><button class="btn b1" type="submit">Enviar</button></form>
+<ol class="tl-rows" id="rows">
+<li class="st"><span class="n">1</span><div><h4>Tú envías</h4><div class="scr pl" id="s1" aria-live="polite"></div></div></li>
+<li class="st"><span class="n">2</span><div><h4>Así viaja <span class="lkm idle" id="lk3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></span></h4><div class="scr enc" id="s2" aria-live="polite"></div><small>Ilegible para cualquiera.</small></div></li>
+<li class="st"><span class="n">3</span><div><h4>Nosotros</h4><div class="np" id="np"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 8.500 4 9.500 6a14 14 0 0 1-2.600 3.400M6.600 6.600A14 14 0 0 0 2.500 12c1 2 4.500 6 9.500 6 1.500 0 2.800-.4 4-.9M9.900 9.900a3 3 0 0 0 4.200 4.200"/></svg><div><b>Nadie de ZIFRO lo lee.</b>Solo el sistema lo procesa, para que la IA responda.</div></div></div></li>
+</ol>
+<p class="tl-note">El cifrado es real y se hace en tu navegador. <a href="#cifrado">Cómo funciona ↓</a></p>
 </div></div>
-<nav class="wrap pv-jump" aria-label="Atajos de la pol�tica"><span class="pv-jump-t">En esta p�gina</span><a href="#viaje">El viaje de un mensaje <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a href="#casos">Casos reales</a><a href="#google">Google Calendar</a><a href="#pqr">Preguntas</a></nav>
+</div></div>
+<nav class="wrap pv-jump" aria-label="Atajos de la política"><span class="pv-jump-t">En esta página</span><a href="#cifrado">Cómo se cifra</a><a href="#viaje">El viaje de un mensaje <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a href="#casos">Casos reales</a><a href="#google">Google Calendar</a><a href="#pqr">Preguntas</a></nav>
 </section>
+
+<section class="sec dk cf" id="cifrado"><div class="wrap">
+<div class="eb"><h2 class="h2 rv">Nadie lee tus chats.<br>Ni nosotros.</h2><span class="hw">paso a paso, sin tecnicismos</span></div>
+<p class="cf-lead">Lo que viste arriba no es un dibujo: es el mismo tipo de proceso que protege tu banco. Ninguna persona de ZIFRO lee tus conversaciones, tus mensajes ni tus recordatorios, y la IA recibe <b>solo lo necesario</b> para responder.</p>
+<ol class="cf-steps">
+<li><small>PASO 1</small><h3>Escribes</h3><p>El mensaje nace legible en el teléfono, como cualquier chat.</p></li>
+<li><small>PASO 2</small><h3>Se saludan</h3><p>Antes de enviar nada, tu dispositivo y nuestro servidor hacen un apretón de manos (TLS 1.2): comprueban que de verdad es ZIFRO y acuerdan una llave secreta sin mandarla por la red.</p></li>
+<li><small>PASO 3</small><h3>Viaja cerrado</h3><p>Con esa llave, el mensaje se convierte en una mezcla ilegible. Si alguien lo intercepta por el camino, solo ve ruido.</p></li>
+<li><small>PASO 4</small><h3>Se abre solo en el sistema</h3><p>Únicamente nuestro sistema tiene la llave y lo abre en el momento de responder. Después se guarda también cifrado.</p></li>
+<li><small>PASO 5</small><h3>La IA recibe lo necesario</h3><p>El mensaje, tus instrucciones y el contexto de esa conversación. Nada más. No se vende ni se usa para entrenar modelos.</p></li>
+</ol>
+<div class="cf-two">
+<div><h3>Lo que recibe la IA</h3><p class="sub">Solo lo necesario, de forma automática.</p><ul><li>El mensaje que le escriben, para poder responder</li><li>Tus instrucciones, para que conteste como tú quieres</li><li>El contexto de esa conversación, para no repetir preguntas</li></ul><p class="sub" style="margin:10px 0 8px"><b>No recibe:</b> tu cuenta, tu facturación ni conversaciones de otros clientes.</p></div>
+<div class="no"><h3>Lo que ninguna persona de ZIFRO lee</h3><p class="sub">Ni curioseando, ni “por si acaso”.</p><ul><li>Tus conversaciones</li><li>Tus mensajes</li><li>Tus recordatorios y tus citas</li><li>Tus archivos y tus datos de clientes</li></ul></div>
+</div>
+<div class="cf-ex"><span class="tag">UNA SOLA EXCEPCIÓN</span><p>Si tú nos pides ayuda con un problema y <b>nos autorizas</b>, una persona puede mirar solo lo mínimo necesario para resolverlo. Queda registrado quién entró y cuándo. Sin tu permiso, no entra nadie. Y no vendemos tus datos ni los usamos para entrenar modelos de IA.</p></div>
+<div class="cf-gl"><div><h4>Cifrar</h4><p>Meter el mensaje en una caja con candado. Sin la llave, lo único que se ve es ruido.</p></div><div><h4>TLS 1.2 o superior</h4><p>El protocolo del candado de internet (el https). Empieza con un apretón de manos para acordar una llave secreta y desde ahí todo viaja cifrado. Nosotros exigimos la versión 1.2 o más nueva.</p></div><div><h4>La llave</h4><p>Lo único que abre la caja. La usa el sistema para responder, y cada acceso queda registrado.</p></div></div>
+</div></section>
 
 <section class="sec" id="viaje" style="padding-top:20px"><div class="wrap">
 <div class="eb"><h2 class="h2 rv">El viaje de un mensaje.</h2><span class="hw">toca cada paso</span></div>
@@ -199,7 +269,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <section class="sec" id="semaforo"><div class="wrap">
 <div class="eb"><h2 class="h2 rv">El semáforo de tus datos.</h2><span class="hw">tres colores, cero dudas</span></div>
 <div class="sm rv">
-<div style="--c:#3f9d62;--m:'✓'"><i class="ld"></i><h3>Lo que sí hacemos</h3><ul><li>Procesar conversaciones solo para atender a tus clientes</li><li>Cifrar los datos en tránsito y en reposo</li><li>Dejarte exportar y borrar tu información</li><li>Registrar quién accede y cuándo</li></ul></div>
+<div style="--c:#3f9d62;--m:'✓'"><i class="ld"></i><h3>Lo que sí hacemos</h3><ul><li>Procesar conversaciones solo para atender a tus clientes</li><li>Cifrar los datos en tránsito (TLS 1.2 o superior) y en reposo</li><li>Dejarte exportar y borrar tu información</li><li>Registrar quién accede y cuándo</li></ul></div>
 <div style="--c:#d2432a;--m:'✕'"><i class="ld"></i><h3>Lo que nunca hacemos</h3><ul><li>Vender o alquilar datos</li><li>Entrenar modelos de terceros con tus conversaciones</li><li>Leer tus chats sin un motivo de soporte autorizado</li><li>Usar tus contactos para publicidad propia</li></ul></div>
 <div style="--c:#e7a02a;--m:'◐'"><i class="ld"></i><h3>Lo que tú decides</h3><ul><li>Qué puede responder la IA y qué no</li><li>Cuánto historial guardas (puedes borrar antes)</li><li>Quién de tu equipo ve cada conversación</li><li>Si grabas reuniones con Ziff</li></ul></div></div></div></section>
 
@@ -241,6 +311,8 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <div class="lx-faqwrap">
 <div><span class="lx-kick">Preguntas seguidas</span><h2 class="lx-h2">Las que nos hacen<br>cada semana.</h2><p class="lx-sub">Respuestas cortas, sin mandarte a la letra completa. Si falta la tuya, escríbenos y la respondemos como persona.</p><p class="lx-body" style="margin-top:16px"><a href="mailto:privacidad@zifro.co">privacidad@zifro.co</a></p></div>
 <div class="lx-faq">
+<details><summary>¿Alguien de ZIFRO lee mis chats?</summary><div class="lx-a">No. Ninguna persona de ZIFRO lee tus conversaciones, tus mensajes ni tus recordatorios: los procesa nuestro sistema de forma automática para que la IA responda, y la IA recibe solo lo necesario para hacerlo. La única excepción es si tú nos pides ayuda con un problema y nos autorizas; entonces una persona mira solo lo necesario y queda registrado quién entró y cuándo.</div></details>
+<details><summary>¿Qué es el cifrado TLS?</summary><div class="lx-a">Es el candado de internet, el mismo que hay detrás del https de tu navegador. Primero tu dispositivo y nuestro servidor hacen un apretón de manos para acordar una llave secreta; desde ahí tu mensaje viaja convertido en una mezcla ilegible y solo se abre en el destino. En ZIFRO exigimos TLS 1.2 o superior en las conexiones del servicio y guardamos los datos también cifrados.</div></details>
 <details><summary>¿Venden o alquilan mis datos?</summary><div class="lx-a">No. Tampoco los compartimos para publicidad. Solo pasan por los proveedores que necesitamos para operar el servicio, bajo contrato y con acceso limitado.</div></details>
 <details><summary>¿La IA entrena con mis conversaciones?</summary><div class="lx-a">No. Usamos los proveedores de inteligencia artificial en modo de no entrenamiento cuando está disponible y con acuerdos de confidencialidad. Tus conversaciones no se usan para mejorar modelos de terceros.</div></details>
 <details><summary>¿Puedo exportar todo lo que tienen de mí?</summary><div class="lx-a">Sí. Pides la exportación y te entregamos una copia legible de tu cuenta, conversaciones, citas y metadatos. Respondemos en máximo 10 días hábiles y no tiene costo.</div></details>
@@ -257,7 +329,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <div class="rv">
 <details class="ac"><summary>Responsable y encargado</summary><div>Para los datos de tus Contactos, tú eres el responsable y ZIFRO es el encargado: los procesamos en tu nombre y solo para prestarte el servicio. Para los datos de tu cuenta y facturación, ZIFRO es el responsable (ZIFRO S.A.S., NIT 000.000.000-0, privacidad@zifro.co).</div></details>
 <details class="ac"><summary>Con quién compartimos datos</summary><div>Con Meta (WhatsApp) para entregar los mensajes; con proveedores de nube, inteligencia artificial y pagos, solo lo necesario; y con autoridades cuando una ley o una orden judicial lo exija. Si conectas Google Calendar, accedemos a tu calendario con tu permiso y solo para lo descrito en la <a href="#google" style="color:var(--or);text-decoration:underline">sección de Google Calendar</a>; Google trata esos datos según sus propias políticas. Algunos proveedores están fuera de Colombia y les exigimos garantías equivalentes. No vendemos ni alquilamos datos.</div></details>
-<details class="ac"><summary>Seguridad</summary><div>Cifrado en tránsito y en reposo, accesos por rol con autenticación, registros de auditoría, copias de seguridad y revisiones periódicas. Si ocurre un incidente que afecte tus datos, te avisamos sin demora y lo reportamos a la Superintendencia de Industria y Comercio (SIC) cuando corresponda.</div></details>
+<details class="ac"><summary>Seguridad</summary><div>Cifrado en tránsito (TLS 1.2 o superior) y en reposo, accesos por rol con autenticación, registros de auditoría, copias de seguridad y revisiones periódicas. Si ocurre un incidente que afecte tus datos, te avisamos sin demora y lo reportamos a la Superintendencia de Industria y Comercio (SIC) cuando corresponda.</div></details>
 <details class="ac"><summary>Cookies y analítica del sitio</summary><div>Usamos cookies necesarias para que el sitio funcione y analítica anónima para mejorarlo. Puedes bloquearlas desde tu navegador; algunas funciones podrían dejar de funcionar.</div></details>
 <details class="ac"><summary>Menores de edad</summary><div>ZIFRO no está dirigido a menores de 18 años. Si tu negocio atiende menores, debes tratar sus datos con autorización de su representante y respetando su interés superior.</div></details>
 <details class="ac"><summary>Autorización y revocatoria</summary><div>Obtenemos tu autorización al crear la cuenta; la de tus Contactos la obtienes tú. Puedes revocarla en cualquier momento, salvo cuando exista un deber legal o contractual de conservar los datos.</div></details>
@@ -313,8 +385,8 @@ document.querySelectorAll('.wa').forEach(a=>{a.href=url('Hola ZIFRO, tengo una d
 const hd=$('#hd'),pg=$('#pg');addEventListener('scroll',()=>{hd.classList.toggle('s',scrollY>8);pg.style.width=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
 /* viaje */
 const J=[['Tu cliente escribe','Escribe','Tu Contacto manda un mensaje a tu WhatsApp. Viaja cifrado por WhatsApp.',['Teléfono','Nombre de perfil','Mensaje']],
-['Meta lo entrega','Meta','Meta recibe el mensaje y nos lo entrega por la plataforma oficial de WhatsApp Business. Meta trata esos datos según sus propias políticas.',['Mensaje','Datos de entrega']],
-['La IA responde','La IA','La IA lee el mensaje con las instrucciones que tú configuraste y prepara la respuesta. Nuestros proveedores de IA trabajan bajo acuerdos de confidencialidad y no entrenan modelos con tus datos.',['Mensaje','Tus instrucciones']],
+['Meta lo entrega','Meta','Meta recibe el mensaje y nos lo entrega por la plataforma oficial de WhatsApp Business, por una conexión cifrada (TLS 1.2 o superior). Meta trata esos datos según sus propias políticas.',['Mensaje','Datos de entrega']],
+['La IA responde','La IA','La IA lee el mensaje con las instrucciones que tú configuraste y prepara la respuesta. Nuestros proveedores de IA trabajan bajo acuerdos de confidencialidad y no entrenan modelos con tus datos. Reciben solo lo necesario para responder y lo procesa el sistema de forma automática: ninguna persona de ZIFRO lo lee.',['Mensaje','Tus instrucciones']],
 ['Tú lo ves','Tu bandeja','La conversación aparece en tu bandeja con los datos del cliente. Solo ve lo que tu equipo tenga permitido ver.',['Historial','Etiquetas','Citas']],
 ['Se guarda o se borra','Borrado','Se conserva mientras tu cuenta esté activa y hasta 90 días después de cancelar. Luego se elimina o se anonimiza.',['90 días tras cancelar','Borrado a pedido']]];
 const sp=$('#sp'),dt=$('#dt'),pn=$('#pn');let cur=0,auto;
@@ -347,4 +419,19 @@ const ds=[...document.querySelectorAll('.ac')],all=$('#all');all.onclick=()=>{co
 const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');o.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const dl=[...document.querySelectorAll('.dn a')],secs=dl.map(a=>$(a.getAttribute('href')));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dl.forEach((a,k)=>a.classList.toggle('on',k==i))}}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>so.observe(s));
+/* cifrado en vivo (cifrado real AES-GCM en el navegador) */
+(function(){const q=s=>document.getElementById(s),tl=q('tl');if(!tl)return;
+const inp=q('cfi'),s1=q('s1'),s2=q('s2'),lk=q('lk3'),np=q('np'),rows=q('rows'),st=[...rows.children];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,G='█▓▒░#%&@$?*+=<>/|~',wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms)),hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join(' ');let run=0;
+function scr(el,to,ms){return new Promise(res=>{if(RM||!ms){el.textContent=to;return res()}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),n=Math.floor(p*to.length);let o='';for(let k=0;k<to.length;k++)o+=k<n||to[k]===' '?to[k]:G[Math.random()*G.length|0];el.textContent=o;p<1?requestAnimationFrame(f):(el.textContent=to,res())})(t0)})}
+async function enc(t){try{const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(t));return hex(new Uint8Array(c))}catch(e){return hex(Array.from({length:t.length+16},()=>Math.random()*256|0))}}
+function step(n){st.forEach((r,k)=>{r.classList.toggle('on',k==n-1);r.classList.toggle('is-done',k<n-1)});rows.style.setProperty('--f',Math.max(0,(n-1)/2))}
+async function play(){const my=++run,t=(inp.value.trim()||'Hola').slice(0,60);
+s1.textContent=s2.textContent='';lk.className='lkm idle';np.classList.remove('on');st.forEach(r=>r.classList.remove('on','is-done'));rows.style.setProperty('--f',0);
+const ct=await enc(t);if(my!=run)return;
+step(1);await scr(s1,t,Math.min(700,t.length*26));await wait(350);if(my!=run)return;
+step(2);lk.className='lkm shut';await scr(s2,ct,1100);await wait(450);if(my!=run)return;
+step(3);np.classList.add('on')}
+q('cff').addEventListener('submit',e=>{e.preventDefault();play()});
+setTimeout(play,RM?0:600)})();
 </script></body></html>

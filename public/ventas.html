@@ -906,17 +906,7 @@ footer::before{content:"";position:absolute;inset:0;background-image:radial-grad
 <div class="pi o" style="--r:1.5deg"><span class="hw">agenda en tu calendario</span></div>
 <div class="pi" style="--r:-3deg"><span class="hw">y si se complica, te llama a ti</span></div>
 </div></div></section>
-<section class="sec" id="dia"><div class="wrap">
-<div class="top"><h2 class="h">Un día de tu WhatsApp, sin ti.</h2><span class="hw" style="transform:rotate(-2deg);font-size:36px">corre solo, de la mañana a la noche</span></div>
-<div class="dg">
-<div>
-<div class="clk" id="clk">2:14<small>a. m.</small></div>
-<div class="you pi o" style="--r:-2deg"><span class="hw" id="you">Tú: durmiendo</span></div>
-<p class="hw daykey">mientras tú vives, él contesta</p>
-</div>
-<div id="tk" aria-live="polite"></div>
-<div class="lgr"><h3>bitácora del día</h3><ul id="lg"></ul></div>
-</div></div></section>
+
 
 <section class="sec" id="producto"><div class="wrap">
 <div class="top"><h2 class="h">Así se ve por dentro.</h2><span class="hw" style="transform:rotate(-2deg);font-size:36px">tu bandeja, tus citas y tus flujos, en un solo lugar</span></div>
@@ -978,9 +968,7 @@ footer::before{content:"";position:absolute;inset:0;background-image:radial-grad
 </div>
 </div></section>
 
-<section class="sec" id="reglas"><div class="wrap">
-<div class="top"><h2 class="h">Reglas de la casa</h2><div class="stamp"><div>REGLAS DE LA CASA<small>firmado: tú</small></div></div></div>
-<ul class="rl" id="rl"><li><div><span class="hw nev">nunca va a:</span><span class="xx">Inventar un precio</span></div><div><h3>Solo dice lo que le enseñaste.</h3><span class="hw">precios, horarios, políticas. nada inventado</span></div></li><li><div><span class="hw nev">nunca va a:</span><span class="xx">Dejar solo a un cliente molesto</span></div><div><h3>Si no sabe, te lo pasa.</h3><span class="hw">con todo el chat y el contexto</span></div></li><li><div><span class="hw nev">nunca va a:</span><span class="xx">Sonar a robot de call center</span></div><div><h3>Suena a ti, no a un robot.</h3><span class="hw">lo probamos con tus chats reales</span></div></li><li><div><span class="hw nev">nunca va a:</span><span class="xx">Quitarte el control</span></div><div><h3>Tú tienes el interruptor.</h3><div class="tgw"><span class="tg on" id="tg"><i></i></span><span class="hw" id="tgl">encendida, contestando</span></div></div></li></ul>
+<section class="sec"><div class="wrap">
 <div class="ex"><div style="--r:-1.5deg"><h3>Agentes de IA</h3><p>Revisan correo, ordenan pedidos y preparan reportes por ti.</p><span class="hw">tu asistente que no duerme</span></div><div style="--r:1deg"><h3>Recordatorios con IA</h3><p>Para que lleguen a la cita, paguen a tiempo o vuelvan.</p><span class="hw">adiós al "se me olvidó"</span></div><div style="--r:-.8deg"><h3>Desarrollo a la medida</h3><p>Si tu proceso es único, el software también lo es.</p><span class="hw">lo que no existe, lo hacemos</span></div></div>
 </div></section>
 
@@ -1025,7 +1013,6 @@ footer::before{content:"";position:absolute;inset:0;background-image:radial-grad
       </div>
       <div>
         <h4>Producto</h4>
-        <a href="ventas.html#dia">Un día con ZIFRO</a>
         <a href="ventas.html#producto">Por dentro</a>
         <a href="ventas.html#ziff">Ziff</a>
         <a href="ventas.html#recordatorios">Recordatorios</a>
@@ -1072,42 +1059,8 @@ new IntersectionObserver(e=>{if(rm)return;if(e[0].isIntersecting)hloop();else hs
 const nowt=document.getElementById('nowt');
 function clock(){nowt.textContent=('ahora son las '+new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}).replace(/\s+([ap])\.\s*m\./i,'\u00a0$1.\u00a0m.')+' ¿quién contesta tu WhatsApp?').replace('las ','las\u00a0')}
 clock();setInterval(clock,20000);
-const E=[['2:14','a. m.','Andrés','¿Cuánto cuesta el plan trimestral?','$240.000. ¿Te agendo una visita para conocer el lugar?','durmiendo'],
-['7:40','a. m.','Laura','¿Abren hoy que es festivo?','Hoy abrimos de 9 a. m. a 1 p. m. ¡Te esperamos!','en la ducha'],
-['10:05','a. m.','Camilo','Quiero cambiar mi cita del jueves','Listo: pasé tu cita al viernes a las 10:00 a. m.','atendiendo a un cliente'],
-['12:30','p. m.','Valentina','Mándame la cotización de 40 sándwiches','Enviada: $380.000 con domicilio. Falta el 50% para confirmar.','almorzando'],
-['3:48','p. m.','Marcela','Esto es una falta de respeto, nadie me contesta','','en una reunión'],
-['6:15','p. m.','Julián','Recibí el recordatorio, sí voy','Perfecto, te esperamos mañana a las 8:00 a. m.','manejando a casa'],
-['9:02','p. m.','Diana','¿Tienen talla M en negro?','Sí, quedan 2. ¿Te las separo hasta mañana?','cenando'],
-['11:51','p. m.','Sergio','info','¡Hola, Sergio! Cuéntame qué necesitas: precios, horarios o agendar.','durmiendo']];
-document.getElementById('lg').innerHTML=E.map(e=>'<li class="'+(e[4]?'':'hf')+'">'+e[0]+' '+e[1].replace(/ /g,'')+' · '+e[2]+(e[4]?'':' (te lo pasó)')+'</li>').join('');
-let di=0,dv=false;
-const YM=['durmiendo','en la ducha','cliente','comiendo','en reunión','manejando','cenando','durmiendo'];
-const dayPair=i=>i===0?[E[0],E[E.length-1]]:E.slice(i-1,i+1).reverse();
-const FN={'Andrés':['Andrés Pérez','#6366f1'],'Laura':['Laura Herrera','#8b5cf6'],'Camilo':['Camilo Duarte','#f59e0b'],'Valentina':['Valentina Ruiz','#0d9488'],'Marcela':['Marcela Torres','#ef4444'],'Julián':['Julián Restrepo','#0ea5e9'],'Diana':['Diana Salazar','#ec4899'],'Sergio':['Sergio Mejía','#16a34a']};
-const plus=t=>{let [h,m]=t.split(':').map(Number);m++;if(m>59){m=0;h=h%12+1}return h+':'+String(m).padStart(2,'0')};
-function tkc(x,i){const f=FN[x[2]]||[x[2],'#6b7280'],ini=f[0].split(' ').map(w=>w[0]).join('').slice(0,2),ap=x[1].replace(/ /g,'\u00a0'),t1=x[0]+'\u00a0'+ap,t2=plus(x[0])+'\u00a0'+ap;
- return '<div class="tkt pc pcl'+(i?' old':'')+'"><div class="pch"><span class="avw"><i class="av" style="--c:'+f[1]+'">'+ini+'</i><s class="wb"><svg><use href="#i-chat"/></svg></s></span><div><strong>'+f[0]+'</strong><small>WhatsApp · '+t1+'</small></div>'+(x[4]?'<span class="iaon">IA<span class="sw"></span></span>':'<span class="tg2 r" style="margin:0">Escalado a ti</span>')+'</div><div class="pcb"><div class="m">'+x[3]+'<small>'+t1+'</small></div>'+(x[4]?'<div class="m o">'+x[4]+'<small>'+t2+' ✓✓</small></div>':'<div class="act"><svg><use href="#i-bot"/></svg>La IA te pasó este chat con el contexto completo</div>')+'</div></div>'}
-function day(){const e=E[di];
- document.getElementById('clk').innerHTML=e[0]+'<small>'+e[1]+'</small>';
- document.getElementById('you').textContent='Tú: '+(tkMq.matches?YM[di]:e[5]);
- document.querySelectorAll('#lg li').forEach((li,i)=>li.classList.toggle('on',i<=di));
- const pair=dayPair(di);
- document.getElementById('tk').innerHTML=pair.map((x,j)=>tkc(x,j)).join('');}
-const tkBox=document.getElementById('tk'),tkMq=matchMedia('(max-width:1000px)');
-function tkFit(){const prev=tkBox.innerHTML;tkBox.style.setProperty('min-height','0','important');let max=0;
- for(let i=0;i<E.length;i++){tkBox.innerHTML=dayPair(i).map((x,j)=>tkc(x,j)).join('');max=Math.max(max,Math.ceil(tkBox.getBoundingClientRect().height))}
- tkBox.innerHTML=prev;tkBox.style.setProperty('min-height',max+'px','important')}
-tkFit();
-let tkRT;addEventListener('resize',()=>{clearTimeout(tkRT);tkRT=setTimeout(()=>{tkFit();day()},120)});
-day();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{tkFit();day()});
-new IntersectionObserver(e=>dv=e[0].isIntersecting,{threshold:.3}).observe(document.getElementById('dia'));
-if(!rm)setInterval(()=>{if(dv){di=(di+1)%E.length;day()}},3300);
-const lis=[...document.querySelectorAll('#rl li')];
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();lis.forEach((l,i)=>setTimeout(()=>l.classList.add('in'),rm?0:400+i*800))}},{threshold:.25}).observe(document.getElementById('rl'));
-const tg=document.getElementById('tg'),tgl=document.getElementById('tgl');
-if(!rm)setInterval(()=>{const on=tg.classList.toggle('on');tgl.textContent=on?'encendida, contestando':'apagada: contestas tú'},2600);
+
+
 
 /* ===== producto: réplicas de interfaz con datos de ejemplo ===== */
 (()=>{const $=id=>document.getElementById(id),I=n=>'<svg><use href="#i-'+n+'"/></svg>';
