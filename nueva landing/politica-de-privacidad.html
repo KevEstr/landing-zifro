@@ -57,7 +57,6 @@ header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)
 .sp button{position:relative;z-index:1;background:none;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 6px;color:var(--mut);font-weight:600;text-align:center;line-height:1.15}
 .sp b{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:var(--w);display:grid;place-items:center;font-size:20px;color:var(--ink);transition:.25s}
 .sp .on{color:var(--ink)}.sp .on b{background:var(--or);color:#fff;border-color:var(--or);transform:scale(1.12);box-shadow:4px 4px 0 var(--ink)}
-.dt{position:absolute;z-index:2;top:21px;left:10%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--ink);transition:left .55s cubic-bezier(.6,0,.3,1);pointer-events:none}
 .pnl{margin-top:36px;background:var(--w);border:1.5px solid var(--ink);border-radius:20px;padding:30px 34px;box-shadow:7px 7px 0 var(--ink);display:grid;grid-template-columns:1.3fr 1fr;gap:30px;min-height:210px}
 .pnl h3{font-size:30px;letter-spacing:-.02em;font-weight:600;margin-bottom:10px}.pnl p{color:#3d3a35;max-width:52ch}.pnl small{display:block;font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--or);margin-bottom:10px}
 .chp{display:flex;flex-wrap:wrap;gap:8px}.chp span{border:1.5px solid var(--ink);border-radius:99px;padding:5px 13px;font-size:14.5px;background:var(--pp);font-weight:560}
@@ -69,7 +68,7 @@ header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)
 .lb{display:flex;margin-top:12px;font-size:15px;color:#cfc9bd;gap:10px}.lb span{transition:flex .7s cubic-bezier(.6,0,.3,1);min-width:0}.lb span:last-child{text-align:right}.lb b{display:block;color:var(--cr)}
 /* semaforo */
 .sm{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.sm>div{background:var(--w);border:1.5px solid var(--ink);border-radius:20px;padding:26px 24px 20px;box-shadow:6px 6px 0 var(--ink)}
-.ld{width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid var(--ink);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 26%,transparent);margin-bottom:20px}
+.ld{display:block;width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid var(--ink);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 26%,transparent);margin-bottom:20px}
 .sm h3{font-size:26px;letter-spacing:-.02em;font-weight:600;margin-bottom:12px}.sm li{display:grid;grid-template-columns:24px 1fr;padding:7px 0;border-top:1.5px dashed var(--ln);line-height:1.38;font-size:16.5px}.sm li::before{content:var(--m);font-weight:800;color:var(--c)}
 /* derechos (naranja) */
 .or{background:var(--or);color:var(--ink)}.dg{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
@@ -93,8 +92,8 @@ header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)
 footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:14px}.fr{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.mfo{display:inline-flex;align-items:center;gap:8px;color:#f3eee3;font-weight:600}
 @media(max-width:1100px){.dn{display:none}}
 @media(max-width:1000px){.nv nav{display:none}.sec{padding:60px 0}.pvg,.pnl,.dp,.dg,.ct{grid-template-columns:minmax(0,1fr);gap:34px}.pvg>*{min-width:0}.pv{min-height:0;padding:34px 0 26px}.pv-jump{margin-top:30px;gap:12px 20px;font-size:12.5px}.rcp{width:100%;max-width:420px;margin:0 auto;transform:rotate(1.2deg);padding:26px 22px 36px;font-size:15px}.sm{grid-template-columns:1fr}.gf{position:static}.pnl{padding:24px 22px}}
-@media(max-width:640px){.pv-note{display:none}.sp b{width:44px;height:44px;font-size:17px}.sp::before{top:21px}.dt{top:15px}.sp button{font-size:12.5px;padding:0 2px}.dr{grid-template-columns:1fr}.ac>div{padding-right:0}.pv .l{font-size:19px}.rt b{font-size:28px}.cta{flex-wrap:wrap;gap:10px}.cta .hw{order:-1;flex:0 0 100%;max-width:26ch}}
-@media(prefers-reduced-motion:reduce){.hl{animation:none;background-size:100% 100%}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.lv,.dt,.mtr i{transition:none}}
+@media(max-width:640px){.pv-note{display:none}.sp b{width:44px;height:44px;font-size:17px}.sp::before{top:21px}.sp button{font-size:12.5px;padding:0 2px}.dr{grid-template-columns:1fr}.ac>div{padding-right:0}.pv .l{font-size:19px}.rt b{font-size:28px}.cta{flex-wrap:wrap;gap:10px}.cta .hw{order:-1;flex:0 0 100%;max-width:26ch}}
+@media(prefers-reduced-motion:reduce){.hl{animation:none;background-size:100% 100%}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.lv,.mtr i{transition:none}}
 
 </style><link rel="stylesheet" href="zf-shared.css"><link rel="stylesheet" href="zf-legal.css">
 <style>
@@ -103,10 +102,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 .tl{position:relative;width:100%;max-width:500px;margin-left:auto;background:var(--w);color:var(--ink);border:1.5px solid var(--ink);border-radius:24px;padding:26px 24px 18px;box-shadow:9px 9px 0 var(--or)}
 .tl::before{content:"";position:absolute;top:-13px;left:50%;width:74px;height:20px;background:var(--or);opacity:.9;transform:translateX(-50%) rotate(-3deg)}
 .tl-h b{display:block;font-size:21px;letter-spacing:-.015em}.tl-h small{color:var(--mut);font-size:14px}
-.tl-f{display:flex;gap:10px;margin:14px 0 8px}
-.tl-f input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
-.tl-f .btn{min-height:46px;padding:0 22px}
-.tl-rows{position:relative;margin:6px 0 0;--f:0;padding:0;list-style:none}
+.tl-rows{position:relative;margin:16px 0 0;--f:0;padding:0;list-style:none}
 .tl-rows::before{content:"";position:absolute;left:16px;top:20px;bottom:20px;width:3px;background:var(--ln)}
 .tl-rows::after{content:"";position:absolute;left:16px;top:20px;width:3px;height:calc((100% - 40px)*var(--f));background:var(--or);transition:height .6s}
 .st{position:relative;z-index:1;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:9px 0;opacity:.45;transition:opacity .4s}
@@ -144,7 +140,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 .cf-gl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
 .cf-gl>div{border-top:1.5px solid var(--cr);padding-top:16px}.cf-gl h4{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}.cf-gl p{color:#cfc9bd;font-size:16.5px}
 @media(max-width:1000px){.pvg{grid-template-columns:minmax(0,1fr)}.pv .h{font-size:clamp(46px,12vw,92px)}.tl{max-width:none}.cf-steps{grid-template-columns:1fr 1fr;gap:34px 0}.cf-two,.cf-gl,.cf-ex{grid-template-columns:1fr}}
-@media(max-width:560px){.cf-steps{grid-template-columns:1fr}.tl{padding:22px 18px 16px}.tl-f .btn{padding:0 16px}}
+@media(max-width:560px){.cf-steps{grid-template-columns:1fr}.tl{padding:22px 18px 16px}}
 @media(prefers-reduced-motion:reduce){.st,.st .n,.lkm,.lkm .sh,.np,.tl-rows::after{transition:none}.st.on .scr.enc::after{animation:none}}
 </style>
 </head><body>
@@ -158,7 +154,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <nav class="zf-nav" aria-label="Principal"><a href="ventas.html">Inicio</a><a href="politica-de-privacidad.html" aria-current="page">Políticas</a><a href="terminos-y-condiciones.html">Términos y condiciones</a></nav>
 <a class="zf-cta wa" href="#">Escríbenos</a>
 </div></header>
-<nav class="dn" aria-label="Secciones"><a href="#top" data-t="Inicio"></a><a href="#cifrado" data-t="Cifrado"></a><a href="#viaje" data-t="El viaje"></a><a href="#casos" data-t="Casos reales"></a><a href="#datos" data-t="Tus datos"></a><a href="#semaforo" data-t="Semáforo"></a><a href="#google" data-t="Google Calendar"></a><a href="#derechos" data-t="Tus derechos"></a><a href="#pqr" data-t="Preguntas"></a><a href="#letra" data-t="La letra completa"></a><a href="#contacto" data-t="Contacto"></a></nav>
+<nav class="dn" aria-label="Secciones"><a href="#top" data-t="Inicio"></a><a href="#cifrado" data-t="Cifrado"></a><a href="#viaje" data-t="El viaje"></a><a href="#casos" data-t="Casos reales"></a><a href="#datos" data-t="Tus datos"></a><a href="#semaforo" data-t="Semáforo"></a><a href="#google" data-t="Google y Gmail"></a><a href="#derechos" data-t="Tus derechos"></a><a href="#pqr" data-t="Preguntas"></a><a href="#letra" data-t="La letra completa"></a><a href="#contacto" data-t="Contacto"></a></nav>
 <main id="top">
 <section class="pv"><div class="pv-body"><div class="wrap pvg"><div>
 <span class="tag">POLÍTICA DE PRIVACIDAD</span>
@@ -167,8 +163,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <div class="mt"><span>Actualizada: 2 de diciembre de 2026</span><span>Cifrado TLS 1.2+</span><span>Nadie lee tus chats</span><span>Ley 1581 de 2012</span></div>
 <div class="cta"><a class="btn b1" href="#derechos">Ejercer mis derechos</a><span class="hw">te lo explicamos con peras y manzanas</span></div></div>
 <div class="pv-right"><div class="tl" id="tl">
-<div class="tl-h"><b>Así viaja tu mensaje</b><small>Escribe algo y míralo cifrarse.</small></div>
-<form class="tl-f" id="cff"><input id="cfi" type="text" maxlength="60" value="Hola, ¿tienen cupo para hoy?" autocomplete="off" aria-label="Tu mensaje de prueba"><button class="btn b1" type="submit">Enviar</button></form>
+<div class="tl-h"><b>Así viaja tu mensaje</b><small>Un mensaje de ejemplo, paso a paso.</small></div>
 <ol class="tl-rows" id="rows">
 <li class="st"><span class="n">1</span><div><h4>Tú envías</h4><div class="scr pl" id="s1" aria-live="polite"></div></div></li>
 <li class="st"><span class="n">2</span><div><h4>Así viaja <span class="lkm idle" id="lk3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></span></h4><div class="scr enc" id="s2" aria-live="polite"></div><small>Ilegible para cualquiera.</small></div></li>
@@ -177,7 +172,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <p class="tl-note">El cifrado es real y se hace en tu navegador. <a href="#cifrado">Cómo funciona ↓</a></p>
 </div></div>
 </div></div>
-<nav class="wrap pv-jump" aria-label="Atajos de la política"><span class="pv-jump-t">En esta página</span><a href="#cifrado">Cómo se cifra</a><a href="#viaje">El viaje de un mensaje <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a href="#casos">Casos reales</a><a href="#google">Google Calendar</a><a href="#pqr">Preguntas</a></nav>
+<nav class="wrap pv-jump" aria-label="Atajos de la política"><span class="pv-jump-t">En esta página</span><a href="#cifrado">Cómo se cifra</a><a href="#viaje">El viaje de un mensaje <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a href="#casos">Casos reales</a><a href="#google">Google y Gmail</a><a href="#pqr">Preguntas</a></nav>
 </section>
 
 <section class="sec dk cf" id="cifrado"><div class="wrap">
@@ -200,7 +195,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 
 <section class="sec" id="viaje" style="padding-top:20px"><div class="wrap">
 <div class="eb"><h2 class="h2 rv">El viaje de un mensaje.</h2><span class="hw">toca cada paso</span></div>
-<div class="sp rv" id="sp"><i class="dt" id="dt"></i></div>
+<div class="sp rv" id="sp"></div>
 <div class="pnl rv" id="pn"></div></div></section>
 
 <section class="lx-sec" id="casos"><div class="wrap">
@@ -276,8 +271,8 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <section class="lx-sec lx-sec--alt" id="google"><div class="wrap">
 <div class="lx-hd"><div>
 <div class="lx-ghead"><span class="lx-gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="lx-kick" style="margin:0">Integración opcional</span></div>
-<h2 class="lx-h2" style="margin-top:12px">Google Calendar,<br>sin letra chiquita.</h2>
-<p class="lx-sub">Solo accedemos a tu calendario si tú lo conectas. Esto es exactamente qué permisos pedimos, qué guardamos y cómo lo desconectas cuando quieras.</p>
+<h2 class="lx-h2" style="margin-top:12px">Google Calendar y Gmail,<br>sin letra chiquita.</h2>
+<p class="lx-sub">Solo accedemos a tu calendario o a tus correos si tú los conectas. Esto es exactamente qué permisos pedimos, qué guardamos y cómo lo desconectas cuando quieras.</p>
 </div><span class="lx-hw">tú decides cuándo se conecta</span></div>
 <p class="lx-body" style="max-width:74ch;margin:6px 0 26px">Cuando una reserva se agenda por WhatsApp, ZIFRO consulta la disponibilidad, crea el evento con enlace de Meet y lo comparte con el asesor y el cliente. Desde ese momento ambos pueden verlo, editarlo o cancelarlo en su propio calendario, y los cambios se reflejan en ZIFRO.</p>
 <div class="rv">
@@ -290,12 +285,24 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 </tbody></table>
 <p class="lx-body" style="max-width:76ch;margin-top:20px">Guardamos los tokens de acceso cifrados, los identificadores de calendario y evento, los metadatos de cada cita (título, fecha, hora, invitados y enlace de Meet) y el correo de la cuenta conectada. Los tokens se borran al desconectar; los metadatos, en máximo 30 días. No guardamos copias completas de tu calendario ni leemos eventos que no tengan relación con citas gestionadas en ZIFRO.</p>
 </div>
+<div class="lx-gmail rv">
+<div class="lx-gmail-h"><span class="lx-gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-msg"/></svg></span><div><span class="lx-kick" style="margin:0">Gmail · solo lectura</span><h3 class="lx-gmail-t">La IA ve tus correos y nada más.</h3></div></div>
+<p class="lx-body" style="max-width:78ch">Si conectas Gmail, la IA puede leer los correos que le pidas para resumirlos o responderlos. <b>No puede enviar, borrar, mover ni modificar mensajes</b>, y no accede a Drive, Contactos ni al resto de tu cuenta de Google.</p>
+<div class="lx-gmail-no"><span>No envía</span><span>No borra</span><span>No mueve</span><span>No modifica</span></div>
+<table class="lx-tbl" style="margin-top:20px"><thead><tr><th>Permiso</th><th>Qué permite</th><th>Para qué lo usamos</th></tr></thead><tbody>
+<tr><td>Leer correos</td><td data-l="Qué permite">Ver el contenido de los mensajes de tu cuenta</td><td data-l="Para qué">Que la IA entienda el correo que le pides resumir o responder</td></tr>
+<tr><td>Leer metadatos</td><td data-l="Qué permite">Ver remitente, asunto, fecha y etiquetas</td><td data-l="Para qué">Ubicar el correo correcto y ordenar el contexto</td></tr>
+<tr><td>Datos básicos de la cuenta</td><td data-l="Qué permite">Nombre y correo de la cuenta de Google</td><td data-l="Para qué">Vincular la cuenta correcta y mostrarte cuál está conectada</td></tr>
+<tr><td>Acceso continuo</td><td data-l="Qué permite">Mantener la conexión sin pedir autorización cada vez</td><td data-l="Para qué">Consultar el correo cuando lo pides, mientras la integración esté activa</td></tr>
+</tbody></table>
+<p class="lx-body" style="max-width:78ch;margin-top:20px">Guardamos los tokens cifrados y solo los metadatos del correo que la IA necesita en cada consulta. No guardamos una copia completa de tu bandeja, no leemos correos ajenos a la solicitud y los tokens se borran al desconectar.</p>
+</div>
 <div class="lx-steps">
-<div class="lx-step rv"><h4>Desde ZIFRO</h4><p>Configuración → Integraciones → Desconectar Google Calendar. El acceso se revoca al instante.</p></div>
+<div class="lx-step rv"><h4>Desde ZIFRO</h4><p>Configuración → Integraciones → Desconectar (Calendar o Gmail). El acceso se revoca al instante.</p></div>
 <div class="lx-step rv"><h4>Desde Google</h4><p>Entra a <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>, busca ZIFRO y elige “Quitar acceso”.</p></div>
 <div class="lx-step rv"><h4>Por correo</h4><p>Escríbenos a privacidad@zifro.co y eliminamos los datos de Google asociados a tu cuenta.</p></div>
 </div>
-<div class="lx-note"><b>Uso limitado</b><span>No accedemos a Gmail, Drive, Contactos ni a otros servicios de Google. No usamos estos datos para publicidad ni para entrenar modelos. Cumplimos la Política de Datos de Usuario de las API de Google y sus requisitos de Uso Limitado.</span></div>
+<div class="lx-note"><b>Uso limitado</b><span>Gmail es solo lectura: no podemos enviar, borrar, mover ni modificar correos. No accedemos a Drive, Contactos ni a otros servicios de Google. No usamos estos datos para publicidad ni para entrenar modelos. Cumplimos la Política de Datos de Usuario de las API de Google y sus requisitos de Uso Limitado.</span></div>
 </div></section>
 
 <section class="sec or" id="derechos"><div class="wrap">
@@ -318,7 +325,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <details><summary>¿Puedo exportar todo lo que tienen de mí?</summary><div class="lx-a">Sí. Pides la exportación y te entregamos una copia legible de tu cuenta, conversaciones, citas y metadatos. Respondemos en máximo 10 días hábiles y no tiene costo.</div></details>
 <details><summary>¿Cuánto tardan en borrar mis datos?</summary><div class="lx-a">La eliminación de los sistemas activos se completa en máximo 15 días hábiles. Las copias de seguridad se purgan en el ciclo habitual de 30 días. Si hay una obligación legal de conservar algo, te decimos exactamente qué y por qué.</div></details>
 <details><summary>¿Dónde se alojan los datos?</summary><div class="lx-a">En proveedores de infraestructura en la nube con cifrado en tránsito y en reposo. Algunos pueden estar fuera de Colombia; en esos casos exigimos garantías equivalentes y cláusulas contractuales de protección.</div></details>
-<details><summary>¿Google Calendar es obligatorio?</summary><div class="lx-a">No. Es una integración opcional. Si no conectas tu cuenta, ZIFRO no accede a tu calendario y el resto del servicio sigue funcionando. Puedes conectarla y desconectarla cuando quieras.</div></details>
+<details><summary>¿Google Calendar o Gmail son obligatorios?</summary><div class="lx-a">No. Son integraciones opcionales. Si no conectas tu cuenta, ZIFRO no accede a tu calendario ni a tus correos, y el resto del servicio sigue funcionando. Puedes conectarlas y desconectarlas cuando quieras; Gmail siempre es solo lectura.</div></details>
 <details><summary>¿Qué pasa si hay un incidente de seguridad?</summary><div class="lx-a">Te avisamos sin demora indebida, te contamos qué pasó y qué hicimos, y lo reportamos a la Superintendencia de Industria y Comercio cuando corresponda. También revisamos el origen y ajustamos controles.</div></details>
 </div>
 </div>
@@ -328,7 +335,7 @@ footer{background:var(--ink);color:#a8a299;padding:34px 0 calc(34px + env(safe-a
 <div class="eb"><h2 class="h2 rv">La letra completa.</h2><button class="btn b2 t" id="all" type="button">Abrir todo</button></div>
 <div class="rv">
 <details class="ac"><summary>Responsable y encargado</summary><div>Para los datos de tus Contactos, tú eres el responsable y ZIFRO es el encargado: los procesamos en tu nombre y solo para prestarte el servicio. Para los datos de tu cuenta y facturación, ZIFRO es el responsable (ZIFRO S.A.S., NIT 000.000.000-0, privacidad@zifro.co).</div></details>
-<details class="ac"><summary>Con quién compartimos datos</summary><div>Con Meta (WhatsApp) para entregar los mensajes; con proveedores de nube, inteligencia artificial y pagos, solo lo necesario; y con autoridades cuando una ley o una orden judicial lo exija. Si conectas Google Calendar, accedemos a tu calendario con tu permiso y solo para lo descrito en la <a href="#google" style="color:var(--or);text-decoration:underline">sección de Google Calendar</a>; Google trata esos datos según sus propias políticas. Algunos proveedores están fuera de Colombia y les exigimos garantías equivalentes. No vendemos ni alquilamos datos.</div></details>
+<details class="ac"><summary>Con quién compartimos datos</summary><div>Con Meta (WhatsApp) para entregar los mensajes; con proveedores de nube, inteligencia artificial y pagos, solo lo necesario; y con autoridades cuando una ley o una orden judicial lo exija. Si conectas Google Calendar o Gmail, accedemos a tu calendario o a tus correos con tu permiso y solo para lo descrito en la <a href="#google" style="color:var(--or);text-decoration:underline">sección de Google y Gmail</a>; Google trata esos datos según sus propias políticas. Algunos proveedores están fuera de Colombia y les exigimos garantías equivalentes. No vendemos ni alquilamos datos.</div></details>
 <details class="ac"><summary>Seguridad</summary><div>Cifrado en tránsito (TLS 1.2 o superior) y en reposo, accesos por rol con autenticación, registros de auditoría, copias de seguridad y revisiones periódicas. Si ocurre un incidente que afecte tus datos, te avisamos sin demora y lo reportamos a la Superintendencia de Industria y Comercio (SIC) cuando corresponda.</div></details>
 <details class="ac"><summary>Cookies y analítica del sitio</summary><div>Usamos cookies necesarias para que el sitio funcione y analítica anónima para mejorarlo. Puedes bloquearlas desde tu navegador; algunas funciones podrían dejar de funcionar.</div></details>
 <details class="ac"><summary>Menores de edad</summary><div>ZIFRO no está dirigido a menores de 18 años. Si tu negocio atiende menores, debes tratar sus datos con autorización de su representante y respetando su interés superior.</div></details>
@@ -389,15 +396,16 @@ const J=[['Tu cliente escribe','Escribe','Tu Contacto manda un mensaje a tu What
 ['La IA responde','La IA','La IA lee el mensaje con las instrucciones que tú configuraste y prepara la respuesta. Nuestros proveedores de IA trabajan bajo acuerdos de confidencialidad y no entrenan modelos con tus datos. Reciben solo lo necesario para responder y lo procesa el sistema de forma automática: ninguna persona de ZIFRO lo lee.',['Mensaje','Tus instrucciones']],
 ['Tú lo ves','Tu bandeja','La conversación aparece en tu bandeja con los datos del cliente. Solo ve lo que tu equipo tenga permitido ver.',['Historial','Etiquetas','Citas']],
 ['Se guarda o se borra','Borrado','Se conserva mientras tu cuenta esté activa y hasta 90 días después de cancelar. Luego se elimina o se anonimiza.',['90 días tras cancelar','Borrado a pedido']]];
-const sp=$('#sp'),dt=$('#dt'),pn=$('#pn');let cur=0,auto;
+const sp=$('#sp'),pn=$('#pn');let cur=0,auto;
 J.forEach((j,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b>'+j[1];b.onclick=()=>{clearInterval(auto);go(i)};sp.appendChild(b)});
-function go(i){cur=i;[...sp.querySelectorAll('button')].forEach((b,k)=>b.classList.toggle('on',k==i));dt.style.left=(10+20*i)+'%';const j=J[i];pn.innerHTML='<div><small>PASO '+(i+1)+' DE 5</small><h3>'+j[0]+'</h3><p>'+j[2]+'</p></div><div><small>DATOS QUE PASAN POR AQUÍ</small><div class="chp">'+j[3].map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}
+function go(i){cur=i;[...sp.querySelectorAll('button')].forEach((b,k)=>b.classList.toggle('on',k==i));const j=J[i];pn.innerHTML='<div><small>PASO '+(i+1)+' DE 5</small><h3>'+j[0]+'</h3><p>'+j[2]+'</p></div><div><small>DATOS QUE PASAN POR AQUÍ</small><div class="chp">'+j[3].map(x=>'<span>'+x+'</span>').join('')+'</div></div>'}
 go(0);auto=setInterval(()=>go((cur+1)%5),5200);
 /* datos */
 const D=[['Conversaciones','Chats y archivos de tus Contactos','Que la IA responda y tú las veas en la bandeja.','Mientras tu cuenta esté activa','+ 90 días',70,30],
 ['Cuenta y facturación','Nombre, correo, NIT y facturas','Crear tu cuenta, cobrar y cumplir la ley.','Mientras dure la relación','Lo que exija la ley',45,55],
 ['Reuniones de Ziff','Grabaciones, transcripciones y resúmenes','Generar resúmenes y pendientes, y responder tus preguntas.','Hasta que las borres','+ 90 días',60,40],
 ['Google Calendar','Tokens, identificadores y metadatos de la cita','Sincronizar tu agenda y crear el evento de Meet.','Mientras esté conectado','+ 30 días',65,35],
+['Gmail','Tokens y metadatos de los correos consultados','Leer solo el correo que le pides a la IA, sin enviar ni modificar.','Mientras esté conectado','+ 30 días',70,30],
 ['Uso del servicio','Métricas anónimas de uso','Mejorar el servicio y detectar errores.','24 meses','Luego se elimina',100,0]];
 const tb=$('#tb'),dp=$('#dpn');
 D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d[0];b.onclick=()=>sd(i);tb.appendChild(b)});
@@ -421,17 +429,16 @@ const dl=[...document.querySelectorAll('.dn a')],secs=dl.map(a=>$(a.getAttribute
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dl.forEach((a,k)=>a.classList.toggle('on',k==i))}}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>so.observe(s));
 /* cifrado en vivo (cifrado real AES-GCM en el navegador) */
 (function(){const q=s=>document.getElementById(s),tl=q('tl');if(!tl)return;
-const inp=q('cfi'),s1=q('s1'),s2=q('s2'),lk=q('lk3'),np=q('np'),rows=q('rows'),st=[...rows.children];
+const TXT='Hola, ¿tienen cupo para hoy?',s1=q('s1'),s2=q('s2'),lk=q('lk3'),np=q('np'),rows=q('rows'),st=[...rows.children];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,G='█▓▒░#%&@$?*+=<>/|~',wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms)),hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join(' ');let run=0;
 function scr(el,to,ms){return new Promise(res=>{if(RM||!ms){el.textContent=to;return res()}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),n=Math.floor(p*to.length);let o='';for(let k=0;k<to.length;k++)o+=k<n||to[k]===' '?to[k]:G[Math.random()*G.length|0];el.textContent=o;p<1?requestAnimationFrame(f):(el.textContent=to,res())})(t0)})}
 async function enc(t){try{const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(t));return hex(new Uint8Array(c))}catch(e){return hex(Array.from({length:t.length+16},()=>Math.random()*256|0))}}
 function step(n){st.forEach((r,k)=>{r.classList.toggle('on',k==n-1);r.classList.toggle('is-done',k<n-1)});rows.style.setProperty('--f',Math.max(0,(n-1)/2))}
-async function play(){const my=++run,t=(inp.value.trim()||'Hola').slice(0,60);
+async function play(){const my=++run,t=TXT;
 s1.textContent=s2.textContent='';lk.className='lkm idle';np.classList.remove('on');st.forEach(r=>r.classList.remove('on','is-done'));rows.style.setProperty('--f',0);
 const ct=await enc(t);if(my!=run)return;
 step(1);await scr(s1,t,Math.min(700,t.length*26));await wait(350);if(my!=run)return;
 step(2);lk.className='lkm shut';await scr(s2,ct,1100);await wait(450);if(my!=run)return;
 step(3);np.classList.add('on')}
-q('cff').addEventListener('submit',e=>{e.preventDefault();play()});
 setTimeout(play,RM?0:600)})();
 </script></body></html>
