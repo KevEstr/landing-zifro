@@ -66,6 +66,54 @@
   transform: rotate(-2deg);
 }
 
+/* ───────── GMAIL ───────── */
+
+.lx-gmail {
+  margin-top: 44px;
+  padding-top: 34px;
+  border-top: 1.5px dashed var(--ln);
+}
+
+.lx-gmail-h {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.lx-gmail-t {
+  margin: 2px 0 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  font-weight: 580;
+}
+
+.lx-gmail-no {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.lx-gmail-no span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  background: var(--w);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.lx-gmail-no span::before {
+  content: "✕";
+  color: #d2432a;
+  font-weight: 800;
+}
+
 /* ───────── CASOS ───────── */
 
 .lx-cases {

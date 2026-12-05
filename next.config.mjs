@@ -14,12 +14,25 @@ const nextConfig = {
   experimental: {
     optimizeCss: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/ziff.html",
+        destination: "/ziff",
+        permanent: true,
+      },
+    ]
+  },
   async rewrites() {
     return {
       beforeFiles: [
         {
           source: "/",
           destination: "/ventas.html",
+        },
+        {
+          source: "/ziff",
+          destination: "/ziff.html",
         },
       ],
       afterFiles: [],
