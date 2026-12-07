@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ziff — Tu asistente personal en WhatsApp | Zifro</title>
+<link rel="icon" type="image/x-icon" href="ZIFRO_isotipo.ico">
+<meta name="description" content="Ziff vive en tu WhatsApp: guarda lo que no quieres olvidar, les escribe a tus contactos a la hora exacta y te resume el día. Sin instalar nada.">
+<meta name="theme-color" content="#F6F4EF">
+<meta property="og:title" content="Ziff — Tu asistente personal en WhatsApp">
+<meta property="og:description" content="Recordatorios por texto, voz o foto, mensajes a otros y tu Gmail y calendario en un solo chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{
+--paper:#F6F4EF;--paper-2:#EFEBE2;--card:#FCFBF8;--white:#fff;
+--ink:#121212;--ink-soft:#3B3833;--muted:#6F6A61;--dim:#ACA598;
+--line:#DED8CC;--line-soft:#E8E3D9;--line-strong:#C7C0B3;
+--accent:#D9541E;--accent-soft:#F4E3D8;--green:#1DAB61;
+--font-display:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+--font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+--font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+--shell:1240px;--r:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+::selection{background:var(--accent);color:#fff}
+.shell{width:100%;max-width:var(--shell);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px}
+.skip:focus{top:16px}
+.mono{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.display{font-family:var(--font-display);font-weight:500;font-size:clamp(42px,5.2vw,76px);line-height:1.01;letter-spacing:-.045em;text-wrap:balance}
+.display .dim{color:var(--accent)}
+.ico{width:20px;height:20px;flex:none;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 24px;border:1px solid transparent;border-radius:8px;font-family:var(--font-body);font-size:15.5px;font-weight:550;line-height:1;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn .ico{width:16px;height:16px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2E2B26}
+.btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{background:var(--white);border-color:var(--ink)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--accent-soft)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14px;border-radius:7px}
+.btn-block{width:100%}
+#hd{position:sticky;top:0;z-index:60;padding-top:env(safe-area-inset-top,0px);background:rgba(246,244,239,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+#hd.scrolled{border-color:var(--line)}
+.hd-in{display:flex;align-items:center;gap:34px;height:72px}
+.brand{display:block;flex:none;width:132px;height:45px;overflow:hidden}
+.brand iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+.nav{display:flex;align-items:center;gap:28px;margin-right:auto;font-size:14.5px;font-weight:500;color:var(--muted)}
+.nav a{position:relative;padding:6px 0;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ink);transition:right .25s}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{right:0}
+.hd-actions{display:flex;align-items:center;gap:16px;flex:none;margin-left:auto}
+.hd-link{font-size:14.5px;font-weight:500;white-space:nowrap;transition:color .2s}
+.hd-link:hover{color:var(--accent)}
+.hero{padding:clamp(24px,4vh,56px) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:56px;align-items:start}
+.hero-copy{min-width:0}
+.hero-title{font-family:var(--font-display);font-weight:500;font-size:clamp(52px,min(6.2vw,9.2vh),94px);line-height:.95;letter-spacing:-.05em;text-wrap:balance}
+.hero-title .dim{color:var(--accent)}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:clamp(20px,3vh,34px)}
+.hero-aside{padding-top:10px;min-width:0}
+.hero-aside>p{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--ink-soft);max-width:36ch}
+.stage{margin-top:clamp(16px,2.6vh,40px);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#FBFAF6,#F2EFE8)}
+.stage-canvas{position:relative;height:clamp(430px,56vh,580px);display:flex;align-items:center;justify-content:center;padding:22px 24px;background:radial-gradient(70% 60% at 18% 12%,rgba(217,84,30,.07),transparent 62%),radial-gradient(60% 60% at 86% 24%,rgba(82,95,86,.11),transparent 60%),linear-gradient(160deg,#EDEFEA 0%,#E5E8E2 46%,#DEE3E2 100%);overflow:hidden}
+.stage-canvas::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(18,18,18,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.045) 1px,transparent 1px);background-size:64px 64px;opacity:.55;pointer-events:none}
+.logos{padding:34px 0 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.22)}
+.logo-label{text-align:center;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.logo-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.logo-item{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:600;letter-spacing:-.015em;color:#6C675F;white-space:nowrap}
+.logo-ic{width:21px;height:21px;flex:none;opacity:.92}
+.logo-item:hover{color:var(--ink)}
+.dev{width:min(340px,100%);flex:none}
+.ph{position:relative;width:100%;padding:8px;background:#141416;border-radius:50px;box-shadow:inset 0 0 0 1.5px #45454a,0 44px 74px -28px rgba(28,23,16,.52)}
+.sc{position:relative;width:100%;height:620px;border-radius:43px;overflow:hidden;display:flex;flex-direction:column;background:#fff;font-family:Roboto,'Segoe UI',Arial,sans-serif;font-weight:400;color:#111b21;letter-spacing:0;text-align:left}
+.cam{position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#08080a;z-index:3}
+.sbar{flex:none;height:34px;padding:4px 22px 0;display:flex;justify-content:space-between;align-items:center;font-size:12px;line-height:1}
+.sbar svg{width:52px;height:10px}
+.sbar b{font-weight:500}
+.wh{flex:none;display:flex;align-items:center;gap:9px;height:54px;padding:0 9px 0 7px;border-bottom:1px solid #ececec}
+.wh>svg{width:20px;height:20px;flex:none;color:#111b21}
+.av{position:relative;flex:none;width:34px;height:34px;margin-left:-3px;border-radius:50%;overflow:hidden;background:#111;color:#fff;display:grid;place-items:center;font-weight:700}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nm{flex:1;min-width:0;line-height:1.2}
+.nm b{display:block;font-size:15.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{font-size:11.5px;color:#667781}
+.wb{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:0 10px 6px;overflow:hidden;background:#F4F0E8;background-image:radial-gradient(rgba(120,105,85,.13) .8px,transparent .8px);background-size:16px 16px}
+.wb>*{flex:none}
+.sy{align-self:center;max-width:270px;text-align:center;background:#FFF3DB;color:#6d675d;font-size:10.5px;line-height:1.35;padding:5px 10px;border-radius:8px;margin:3px 0}
+.d{align-self:center;background:#fff;color:#54656f;font-size:11px;padding:4px 10px;border-radius:8px;margin:6px 0 4px;box-shadow:0 1px 1px rgba(11,20,26,.1)}
+.b{position:relative;display:flow-root;max-width:86%;padding:6px 8px;border-radius:9px;font-size:13px;line-height:1.36;margin-top:3px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.b.in{align-self:flex-start;background:#fff}
+.b.out{align-self:flex-end;background:#D9FDD3}
+.b.f.in{border-top-left-radius:2px}
+.b.f.out{border-top-right-radius:2px}
+.t{float:right;display:flex;align-items:center;gap:3px;margin:6px -2px -3px 9px;font:normal 10px/11px Roboto,Arial,sans-serif;color:#667781}
+.tk{width:15px;height:9px}
+.wi{flex:none;display:flex;align-items:flex-end;gap:6px;padding:4px 7px 2px;background:#F4F0E8}
+.wp{flex:1;height:42px;background:#fff;border-radius:22px;display:flex;align-items:center;gap:10px;padding:0 12px;color:#667781;font-size:14.5px;box-shadow:0 1px 2px rgba(11,20,26,.12)}
+.wp span{flex:1}
+.wp svg{width:21px;height:21px;color:#667781}
+.mc{flex:none;width:42px;height:42px;border-radius:50%;background:#1DAB61;display:grid;place-items:center}
+.mc svg{width:21px;height:21px;color:#fff}
+.gb{flex:none;height:17px;background:#F4F0E8;position:relative}
+.gb::after{content:"";position:absolute;left:50%;bottom:6px;width:102px;height:4px;margin-left:-51px;border-radius:4px;background:#222}
+.sc.lk{background:radial-gradient(85% 55% at 18% 8%,rgba(217,84,30,.62),transparent 62%),radial-gradient(75% 60% at 90% 20%,rgba(130,96,64,.72),transparent 60%),linear-gradient(160deg,#7A6350,#3B2F27 52%,#211C18);color:#fff}
+.lk .sbar svg{filter:invert(1)}
+.clk{text-align:center;font:300 74px/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif;letter-spacing:-.02em;margin-top:30px}
+.fecha{text-align:center;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Arial,sans-serif;margin:5px 0 24px;color:rgba(255,255,255,.92)}
+.noti{display:flex;gap:10px;margin:0 9px 7px;padding:11px 12px;border-radius:18px;background:rgba(250,248,244,.83);color:#1c1c1e;text-align:left;border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 24px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(20px) saturate(1.15);backdrop-filter:blur(20px) saturate(1.15);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Arial,sans-serif}
+.noti .av{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0}
+.noti .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff}
+.noti .nt{flex:1;min-width:0}
+.noti .nt-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.noti .nt-top b{font-size:13px;font-weight:700;color:#111}
+.noti .nt-top time{flex:none;font-size:10px;font-weight:500;color:#6d6d72}
+.noti strong{display:block;font-size:12.5px;font-weight:600;color:#1c1c1e;margin-top:1px}
+.noti p{margin:2px 0 0;font-size:12px;line-height:1.3;color:#2c2c2e}
+.lk .gb{background:none;margin-top:auto}
+.lk .gb::after{background:#fff}
+.chats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:14px;width:100%;max-width:1120px;height:100%}
+.chat-card{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#fff;border:1px solid rgba(18,18,18,.12);border-radius:14px;box-shadow:0 24px 46px -30px rgba(30,25,18,.34);transition:transform .2s,box-shadow .2s,border-color .2s}
+.chat-card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 30px 54px -28px rgba(30,25,18,.42)}
+.chat-head{display:flex;flex:none;align-items:center;gap:9px;height:54px;padding:0 13px;background:#fff;border-bottom:1px solid #ececec}
+.chat-head .av{width:34px;height:34px;margin:0}
+.chat-id{flex:1;min-width:0;line-height:1.2}
+.chat-id b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Roboto,'Segoe UI',Arial,sans-serif;font-size:15px;font-weight:500;color:#111b21}
+.chat-id small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#667781}
+.chat-head time{flex:none;font-family:var(--font-mono);font-size:9.5px;color:var(--muted)}
+.chat-card .wb{padding:0 12px 8px}
+.chat-card .b{max-width:84%;padding:6px 8px;font-size:13px;line-height:1.38}
+.chat-card .wi{padding:5px 8px 4px}
+.chat-card .wp{height:38px;padding:0 12px}
+.chat-card .wp span{flex:1;font-size:13.5px}
+.chat-card .mc{width:38px;height:38px;background:var(--ink)}
+.chat-card .mc svg{width:19px;height:19px;color:#fff}
+.section{padding:104px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:56px;align-items:end;margin-bottom:46px}
+.sec-head .display{max-width:16ch}
+.sec-head-cta{margin-top:28px}
+.sec-head-r{max-width:38ch;padding-bottom:4px}
+.sec-head-r p{font-size:16.5px;line-height:1.6;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.28)}
+.tab{position:relative;appearance:none;background:transparent;border:0;border-right:1px solid var(--line);min-height:54px;padding:0 14px;font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.tab:last-child{border-right:0}
+.tab:hover{background:rgba(255,255,255,.55);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:550}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+.tab-panel{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:576px;border:1px solid var(--line);border-top:0;background:var(--card)}
+.tab-panel.is-entering{animation:tabPanelIn .45s ease both}
+@keyframes tabPanelIn{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+.tab-panel[hidden]{display:none}
+.tab-copy{display:flex;flex-direction:column;min-height:540px;padding:40px 42px 36px;border-right:1px solid var(--line)}
+.tab-copy h3{font-family:var(--font-display);font-size:clamp(30px,2.7vw,42px);font-weight:500;line-height:1.05;letter-spacing:-.04em;max-width:15ch}
+.tab-copy>p{margin-top:16px;font-size:15.5px;line-height:1.6;color:var(--muted);max-width:42ch}
+.tab-checks{display:grid;gap:12px;margin-top:auto;padding-top:32px;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.tab-checks li{display:grid;grid-template-columns:17px 1fr;gap:9px}
+.tab-checks .ico{width:16px;height:16px;margin-top:2px;color:var(--accent)}
+.tab-link{display:inline-flex;align-items:center;gap:7px;width:max-content;margin-top:22px;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tab-link .ico{width:15px;height:15px;transition:transform .2s}
+.tab-link:hover{color:var(--accent)}
+.tab-link:hover .ico{transform:translateX(2px)}
+.tab-visual{position:relative;display:grid;place-items:center;min-height:540px;padding:32px 36px;overflow:hidden;background:radial-gradient(60% 55% at 22% 16%,rgba(217,84,30,.06),transparent 62%),radial-gradient(60% 55% at 84% 28%,rgba(78,92,82,.1),transparent 62%),linear-gradient(160deg,#EDEFEA 0%,#E6E9E3 48%,#DFE3E2 100%)}
+.tab-visual::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(18,18,18,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.tab-visual>*{position:relative;z-index:1}
+.tab-visual .dev{width:min(300px,100%)}
+.tab-visual .sc{height:496px}
+.tab-visual .dev .wb{padding-bottom:12px}
+.gm-card{width:min(100%,520px);background:#fff;border:1px solid rgba(18,18,18,.08);border-radius:13px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(30,25,18,.42);font-family:Roboto,Arial,sans-serif;font-weight:400;color:#202124;text-align:left}
+.gm-top{display:flex;align-items:center;gap:9px;padding:10px 13px;background:#F7F7F4;border-bottom:1px solid #E8E6E1}
+.gm-logo{width:21px;height:21px;flex:none;display:block}
+.gm-brand{flex:none;font-size:17px;font-weight:500;letter-spacing:-.02em;color:#5f6368}
+.gm-search{flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:7px;background:#EDEFEA;color:#6a6a66;font-size:12.5px;overflow:hidden}
+.gm-search .ico{width:14px;height:14px;color:#6a6a66}
+.gm-search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-me{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:600}
+.gm-bar{display:flex;align-items:center;gap:9px;padding:9px 15px;border-bottom:1px solid #E8E6E1;font-size:12px;color:#6a6a66}
+.gm-bar b{font-size:13.5px;font-weight:700;color:#202124}
+.gm-badge{padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:#A63B12;font-size:10px;font-weight:600}
+.gm-count{margin-left:auto;font-size:11px}
+.gm-list{margin:0;padding:0;list-style:none}
+.gm-list li{display:flex;align-items:center;gap:8px;height:41px;padding:0 14px 0 11px;border-bottom:1px solid #F2F0EC;white-space:nowrap;overflow:hidden;font-size:12.5px;color:#5f6368;line-height:1;border-left:3px solid transparent}
+.gm-list li:last-child{border-bottom:0}
+.gm-list li.on{background:#FCF8F4;border-left-color:var(--accent);color:#202124}
+.gm-ck{flex:none;width:12px;height:12px;border:1.5px solid #c6c2ba;border-radius:2px}
+.gm-star{flex:none;width:14px;color:#c6c2ba;font-size:14px;line-height:1;text-align:center}
+.gm-from{flex:none;width:124px;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#202124}
+.gm-list li:not(.on) .gm-from{font-weight:400;color:#5f6368}
+.gm-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-txt b{font-weight:700;color:#202124}
+.gm-list li:not(.on) .gm-txt b{font-weight:400;color:#5f6368}
+.gm-txt span{color:#5f6368}
+.gm-list time{flex:none;min-width:38px;text-align:right;font-size:11px;color:#5f6368}
+.gcal-card{width:min(100%,560px);background:#fff;border:1px solid rgba(18,18,18,.1);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(30,25,18,.42);font-family:Roboto,Arial,sans-serif;font-weight:400;color:#3c4043;text-align:left}
+.gcal-top{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;background:#fff;border-bottom:1px solid #e0e0e0}
+.gcal-logo{width:22px;height:22px;flex:none;display:block}
+.gcal-brand{flex:none;font-size:16px;font-weight:500;letter-spacing:-.01em;color:#3c4043}
+.gcal-spacer{flex:1}
+.gcal-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#5f6368}
+.gcal-icon .ico{width:15px;height:15px}
+.gcal-me{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1a73e8;color:#fff;font-size:10px;font-weight:600}
+.gcal-create{display:inline-flex;align-items:center;gap:5px;flex:none;height:28px;margin-left:4px;padding:0 10px 0 7px;border:1px solid #dadce0;border-radius:99px;background:#fff;color:#3c4043;font-size:11.5px;font-weight:500;box-shadow:0 1px 2px rgba(60,64,67,.22)}
+.gcal-plus{font-size:15px;line-height:1;font-weight:400;color:#1a73e8}
+.gcal-toolbar{display:flex;align-items:center;gap:5px;height:44px;padding:0 12px;background:#fff}
+.gcal-today{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid #dadce0;border-radius:4px;background:#fff;color:#3c4043;font-size:11px;font-weight:500}
+.gcal-nav{display:flex;align-items:center;gap:1px;margin-left:2px;color:#5f6368}
+.gcal-nav svg{width:18px;height:18px;display:block}
+.gcal-title{flex:1;min-width:0;margin-left:6px;font-size:14px;font-weight:500;color:#3c4043;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcal-view{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:4px;color:#3c4043;font-size:11px;font-weight:500}
+.gcal-view svg{width:10px;height:10px}
+.gcal-dows{display:grid;grid-template-columns:repeat(7,1fr);height:25px;padding:0 8px;border-bottom:1px solid #e0e0e0;background:#fff}
+.gcal-dows span{display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:500;letter-spacing:.05em;color:#70757a}
+.gcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff}
+.gcal-cell{position:relative;min-height:60px;padding:4px 4px 5px;border-right:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;overflow:hidden}
+.gcal-cell:nth-child(7n){border-right:0}
+.gcal-date{display:flex;align-items:center;justify-content:center;width:18px;height:18px;font-size:10.5px;font-weight:500;color:#3c4043}
+.gcal-cell.today .gcal-date{background:#1a73e8;color:#fff;border-radius:50%}
+.gcal-cell.out .gcal-date,.gcal-cell.out .gcal-chip{opacity:.45}
+.gcal-chip{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:13px;line-height:13px;margin-top:2px;padding:0 4px;border-radius:3px;font-size:8.5px;font-weight:500;color:#fff}
+.gcal-chip.blue{background:#1a73e8}
+.gcal-chip.green{background:#188038}
+.gcal-chip.yellow{background:#f9ab00;color:#3c4043}
+.gcal-chip.red{background:#d93025}
+.daily-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:44px}
+.dcard{display:flex;flex-direction:column;min-width:0;min-height:300px;padding:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.dcard:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 28px 54px -32px rgba(30,25,18,.42)}
+.dcard-voice{grid-column:span 7}
+.dcard-image{grid-column:span 5}
+.dcard-summary{grid-column:span 7}
+.dcard-privacy{grid-column:span 5}
+.dcard .wb{padding:0 12px 7px}
+.dcard .b{max-width:84%;padding:6px 8px;font-size:13px;line-height:1.4}
+.dcard .wi{padding:5px 9px 4px}
+.dcard .wp{height:38px}
+.dcard .mc{width:38px;height:38px;background:var(--ink)}
+.dcard .mc svg{width:19px;height:19px;color:#fff}
+.vn-bubble{min-width:200px}
+.vn-row{display:flex;align-items:center;gap:8px}
+.vn-play{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#111b21;color:#fff}
+.vn-play svg{width:10px;height:10px;margin-left:1px;fill:currentColor}
+.vn-bars{display:flex;align-items:center;gap:2px;flex:1;height:16px;min-width:90px}
+.vn-bars i{width:2px;height:var(--h,50%);background:#111b21;opacity:.55;border-radius:1px;transform-origin:center;animation:vnWave 1.4s ease-in-out infinite}
+.vn-bars i:nth-child(2n){animation-delay:-.3s;animation-duration:1.1s}
+.vn-bars i:nth-child(3n){animation-delay:-.6s;animation-duration:1.7s}
+.vn-dur{flex:none;font-size:9px;color:#667781}
+.vn-bubble .t{float:none;display:block;text-align:right;margin:3px 0 -2px}
+@keyframes vnWave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.img-bubble{max-width:72%;padding:3px;overflow:hidden}
+.img-bubble img{display:block;width:100%;max-width:230px;border-radius:6px;object-fit:cover;animation:photoDrift 14s ease-in-out infinite alternate}
+.img-bubble .t{float:none;display:block;text-align:right;margin:3px 2px 0}
+@keyframes photoDrift{0%{transform:scale(1.03) translate(-1%,0)}100%{transform:scale(1.1) translate(1.5%,-1.5%)}}
+.dcard .sy{font-size:11px;line-height:1.4}
+.sy .ico{width:11px;height:11px;vertical-align:-1px;margin-right:4px;color:#8a6a1e}
+@media(max-width:900px){
+.daily-bento{grid-template-columns:minmax(0,1fr)}
+.dcard-voice,.dcard-image,.dcard-summary,.dcard-privacy{grid-column:span 1}
+.dcard{min-height:0}
+.img-bubble img{max-width:260px}
+}
+@media(prefers-reduced-motion:reduce){
+.vn-bars i,.img-bubble img{animation:none!important}
+}
+.cards{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.cards-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards .card{display:flex;flex-direction:column;min-height:250px;padding:32px 30px 34px;background:var(--card);transition:background .2s}
+.cards .card:hover{background:#FAF8F3}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:26px}
+.card-top .ico{width:22px;height:22px;color:var(--ink)}
+.card h3{font-family:var(--font-display);font-size:22px;font-weight:550;line-height:1.15;letter-spacing:-.025em}
+.card p{margin-top:9px;font-size:14px;line-height:1.55;color:var(--muted)}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;align-items:stretch}
+.price{display:flex;flex-direction:column;padding:30px 28px 28px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.price-pop{background:var(--ink);border-color:var(--ink);color:#F6F4EF}
+.price h3{font-family:var(--font-display);font-size:30px;font-weight:550;line-height:1;letter-spacing:-.035em}
+.price .sub{margin-top:7px;font-size:14px;color:var(--muted)}
+.price-pop .sub{color:rgba(246,244,239,.62)}
+.amount{display:flex;align-items:baseline;gap:7px;margin-top:24px}
+.amount b{font-family:var(--font-display);font-size:clamp(40px,4vw,52px);font-weight:550;line-height:.9;letter-spacing:-.05em}
+.amount span{font-size:13px;color:var(--muted)}
+.price-pop .amount span{color:rgba(246,244,239,.62)}
+.equiv{margin-top:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:.05em;color:var(--muted)}
+.price-pop .equiv{color:rgba(246,244,239,.55)}
+.price ul{display:grid;gap:0;margin:24px 0 26px;border-top:1px solid var(--line-soft)}
+.price li{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.price li .ico{width:14px;height:14px;margin-top:2px;color:var(--accent)}
+.price-pop ul{border-top-color:rgba(246,244,239,.16)}
+.price-pop li{border-bottom-color:rgba(246,244,239,.14);color:rgba(246,244,239,.86)}
+.price .btn{margin-top:auto}
+.price-note{margin-top:20px;font-size:13px;color:var(--muted);text-align:center}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px;align-items:start}
+.faq-side .display{max-width:12ch;margin-top:0}
+.faq-side p{margin-top:20px;max-width:34ch;font-size:15px;line-height:1.6;color:var(--muted)}
+.faq-side a{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;font-family:var(--font-display);font-size:clamp(19px,1.8vw,24px);font-weight:500;letter-spacing:-.02em;line-height:1.25;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--font-body);font-size:24px;font-weight:300;color:var(--accent);line-height:1;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq summary:hover{color:var(--accent)}
+.faq details p{padding:0 32px 24px 0;max-width:58ch;font-size:15px;line-height:1.65;color:var(--muted)}
+.faq details a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cta{background:var(--ink);color:#F6F4EF;padding:92px 0}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:64px;align-items:center}
+.cta h2{font-family:var(--font-display);font-size:clamp(46px,5.6vw,82px);font-weight:500;line-height:.98;letter-spacing:-.048em}
+.cta h2 .dim{color:var(--accent)}
+.cta-sub{margin-top:22px;max-width:40ch;font-size:16px;line-height:1.6;color:rgba(246,244,239,.68)}
+.cta-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+.cta .btn-ghost{border-color:rgba(246,244,239,.28);color:#F6F4EF}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(246,244,239,.55)}
+.cta-chat{background:var(--card);border-radius:14px;overflow:hidden;color:var(--ink);box-shadow:0 34px 70px -30px rgba(0,0,0,.55)}
+.cta-chat-top{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-soft);background:#fff}
+.cta-chat-top .av{width:32px;height:32px;margin:0}
+.cta-chat-top b{display:block;font-size:13px;font-weight:600;line-height:1.2}
+.cta-chat-top small{display:block;font-size:10.5px;color:var(--green);margin-top:2px}
+.cta-chat-body{display:flex;flex-direction:column;gap:6px;padding:18px 15px;background:#F4F0E8;background-image:radial-gradient(rgba(120,105,85,.12) .8px,transparent .8px);background-size:16px 16px}
+.cta-chat-body p{max-width:85%;padding:8px 11px;border-radius:9px;font-size:12.5px;line-height:1.4;background:#fff;align-self:flex-start;box-shadow:0 1px 1px rgba(11,20,26,.09)}
+.cta-chat-body p.out{align-self:flex-end;background:#D9FDD3}
+.cta-chat-foot{padding:12px 15px;background:#fff;border-top:1px solid var(--line-soft)}
+.cta-chat-foot .btn{min-height:44px;font-size:13.5px}
+footer{padding:56px 0 calc(26px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:56px}
+.foot-brand b{display:block;font-family:var(--font-display);font-size:23px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.foot-brand p{margin-top:12px;max-width:30ch;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.foot-mail{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+.foot-mail:hover{color:var(--accent);border-color:var(--accent)}
+.foot-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.foot-nav h4{margin-bottom:14px;font-family:var(--font-mono);font-size:9.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.foot-nav a{display:block;padding:5px 0;font-size:13.5px;color:var(--ink-soft);transition:color .2s}
+.foot-nav a:hover{color:var(--accent)}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.foot-bottom nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot-bottom a:hover{color:var(--ink)}
+.wa-fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:70;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 16px 32px -12px rgba(18,18,18,.55);transition:background .2s,transform .15s}
+.wa-fab:hover{background:var(--accent);transform:translateY(-2px)}
+.wa-fab .ico{width:25px;height:25px}
+@media(max-width:1080px){.hd-link{display:none}.nav{gap:22px}}
+@media(max-width:900px){
+html{scroll-padding-top:128px}
+.hd-in{height:auto;flex-wrap:wrap;padding-top:10px;row-gap:0;gap:16px}
+.brand{width:114px;height:39px}
+.nav{order:3;width:100%;gap:0;justify-content:space-between;margin:8px 0 0;padding:0;border-top:1px solid var(--line);font-size:13px;margin-right:0}
+.nav a{padding:11px 0}
+.nav a::after{display:none}
+.hd-actions{margin-left:auto}
+.hero{padding-top:38px}
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+.hero-aside{padding-top:0;max-width:560px}
+.hero-title{font-size:clamp(48px,9vw,80px)}
+.stage{margin-top:28px}
+.logo-row{justify-content:center;gap:20px 34px}
+.stage-canvas{height:auto;min-height:0;padding:22px 14px}
+.chats{display:flex;gap:12px;height:auto;max-width:none;padding:2px 2px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chats::-webkit-scrollbar{display:none}
+.chat-card{flex:0 0 300px;max-width:78vw;height:min(430px,56vh);scroll-snap-align:center}
+.chat-card:hover{transform:none}
+.section{padding:72px 0}
+.sec-head{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;margin-bottom:32px}
+.sec-head-r{max-width:52ch}
+.sec-head .display{max-width:18ch}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:172px;border-bottom:1px solid transparent}
+.tab[aria-selected="true"]{border-bottom-color:transparent}
+.tab-panel{grid-template-columns:minmax(0,1fr);min-height:0}
+.tab-copy{min-height:0;padding:34px 26px 30px;border-right:0;border-bottom:1px solid var(--line)}
+.tab-copy h3{max-width:18ch}
+.tab-checks{padding-top:26px}
+.tab-visual{min-height:480px;padding:38px 20px}
+.cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.price-grid{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}
+.faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+.faq-side .display{max-width:16ch}
+.cta{padding:72px 0}
+.cta-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+.cta-chat{max-width:430px}
+.foot-top{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media(max-width:600px){
+.shell{padding:0 20px}
+.hd-actions{gap:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+.tabs::-webkit-scrollbar{display:none}
+.tab{min-width:0;font-size:12.5px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tab:nth-child(2n){border-right:0}
+.tab:nth-child(n+3){border-bottom:0}
+.tab[aria-selected="true"]::after{bottom:-1px}
+.hero-title{font-size:clamp(44px,13.2vw,62px)}
+.logo-item{font-size:13.5px;gap:7px}
+.logo-ic{width:18px;height:18px}
+.logo-row{gap:14px 26px}
+.hero-actions{flex-direction:column;align-items:stretch;margin-top:28px}
+.hero-actions .btn{width:100%}
+.hero-aside>p{font-size:15.5px}
+.display{font-size:clamp(38px,10.2vw,54px)}
+.sec-head-r p{font-size:15px}
+.stage-canvas{padding:24px 14px}
+.dev{width:min(340px,100%)}
+.tab-visual .dev{width:min(310px,100%)}
+.cards-4{grid-template-columns:minmax(0,1fr)}
+.cards .card{min-height:0;padding:28px 24px}
+.price{padding:28px 24px 24px}
+.cta{padding:58px 0 66px}
+.cta h2{font-size:clamp(42px,12vw,60px)}
+.cta-actions{flex-direction:column;align-items:stretch}
+.cta-actions .btn{width:100%}
+.cta-chat{max-width:100%}
+.foot-nav{grid-template-columns:1fr 1fr}
+.foot-bottom{flex-direction:column;align-items:flex-start}
+.wa-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:50px;height:50px}
+}
+@media(max-width:480px){
+.hd-actions .btn-ghost{display:none}
+}
+@media(max-width:380px){
+.nav{font-size:12px}
+.tab{font-size:12px}
+.gm-from{width:88px}
+.gm-badge,.gm-count{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sb" viewBox="0 0 62 12"><g fill="#111"><rect y="7" width="3" height="4" rx=".8"/><rect x="5" y="5" width="3" height="6" rx=".8"/><rect x="10" y="3" width="3" height="8" rx=".8"/><rect x="15" y="1" width="3" height="10" rx=".8"/></g><path d="M24 4.5a7 7 0 0 1 10 0M26 7a4 4 0 0 1 6 0" stroke="#111" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="29" cy="9.5" r="1.1" fill="#111"/><rect x="40" y=".5" width="19" height="10" rx="3" fill="none" stroke="#111" stroke-opacity=".4"/><rect x="41.5" y="2" width="16" height="7" rx="1.8" fill="#111"/><rect x="60" y="3.5" width="1.4" height="4" rx=".7" fill="#111" fill-opacity=".4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></g></symbol>
+<symbol id="emo" viewBox="0 0 24 24"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm-7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6z"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4zm3 13a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></g></symbol>
+<symbol id="ck" viewBox="0 0 16 10"><path d="M1 5.2 4 8.2 10.2 1.6M6 8.2l.9.9L14.3 1.6" fill="none" stroke="#53BDEB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></symbol>
+<symbol id="arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 4.8 4.8L19.5 7"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+<symbol id="image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 2.5-2.5L20 17"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 18.5h4"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 13.7 9l6.3 1.7-6.3 1.8L12 19l-1.7-6.5L4 10.7 10.3 9 12 2.5Z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5 3 10.5l7 2.5 2.5 7 8-16.5Z"/><path d="m10 13 5-5"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.23-6.16-3.48-8.41Z"/></symbol>
+<symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 1.43c0 1.14-.47 2.2-1.23 2.98-.77.78-2.02 1.38-3.02 1.3-.12-1.1.43-2.25 1.17-3.01.82-.85 2.22-1.44 3.08-1.27ZM20.94 17.1c-.55 1.27-.82 1.84-1.53 2.96-.99 1.56-2.38 3.5-4.11 3.52-1.53.01-1.93-.99-4.01-.98-2.08.01-2.52 1-4.05.98-1.73-.02-3.06-1.77-4.05-3.33C.42 15.88.13 10.75 1.84 8.02c1.21-1.94 3.13-3.08 4.94-3.08 1.84 0 2.99 1.01 4.51 1.01 1.47 0 2.37-1.01 4.5-1.01 1.61 0 3.32.88 4.53 2.4-3.98 2.18-3.33 7.86.62 9.76Z"/></symbol>
+<symbol id="android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10a5 5 0 0 1 10 0v6.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 16.5Z"/><path d="M9.5 6 8 4M14.5 6 16 4"/><circle cx="10" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="10" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.3 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.3-3.8-8.5S9.5 5.8 12 3.5Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+</defs></svg>
+<header id="hd"><div class="shell hd-in">
+<a class="brand" href="ventas.html" aria-label="Zifro — Inicio"><iframe src="logo.html?embed=1" title="ZIFRO" loading="eager" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></a>
+<nav class="nav" aria-label="Principal"><a href="#capacidades">Capacidades</a><a href="#dia">Cómo funciona</a><a href="#planes">Precios</a><a href="#preguntas">Preguntas</a></nav>
+<div class="hd-actions">
+<a class="hd-link" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20agendar%20una%20demo%20de%20Ziff" target="_blank" rel="noopener">Reservar demo</a>
+<a class="btn btn-ghost btn-sm" href="#planes">Ver planes</a>
+<a class="btn btn-dark btn-sm" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20Ziff" target="_blank" rel="noopener">Empezar ahora <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="shell">
+<div class="hero-grid">
+<div class="hero-copy">
+<h1 class="hero-title" id="hero-title">Recuerda todo.<br><span class="dim">Sin abrir otra app.</span></h1>
+<div class="hero-actions">
+<a class="btn btn-dark" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20Ziff" target="_blank" rel="noopener">Empezar ahora <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn btn-ghost" href="#capacidades">Ver cómo funciona</a>
+</div>
+</div>
+<aside class="hero-aside">
+<p>Ziff vive en tu WhatsApp: guarda lo que no quieres olvidar, les escribe a tus contactos a la hora exacta y te resume el día. Sin instalar nada.</p>
+</aside>
+</div>
+<div class="stage">
+<div class="stage-canvas">
+<div class="chats">
+<article class="chat-card">
+<div class="chat-head"><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="chat-id"><b>Ziff</b><small>Recuérdame</small></div><time>8:13</time></div>
+<div class="wb"><div class="d">Hoy</div><div class="b in f">Dime qué quieres que no se te olvide.<i class="t">8:11</i></div><div class="b out f">Recuérdame pagar el arriendo todos los 5 a las 9.<i class="t">8:12<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Listo. Te lo recuerdo <b>todos los 5</b> de cada mes a las 9:00.<i class="t">8:12</i></div><div class="b out f">¿Y si quiero cambiarlo después?<i class="t">8:13<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Me escribes y lo muevo. También puedes marcarlo como hecho.<i class="t">8:13</i></div></div>
+<div class="wi"><div class="wp"><span>Mensaje</span></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div>
+</article>
+<article class="chat-card">
+<div class="chat-head"><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="chat-id"><b>Ziff</b><small>Te recuerda</small></div><time>9:04</time></div>
+<div class="wb"><div class="d">Hoy</div><div class="b in f"><b>Recordatorio:</b> pagar el arriendo hoy antes de las 9:00.<i class="t">9:00</i></div><div class="b in f">Cuando lo hagas, escríbeme “hecho”.<i class="t">9:00</i></div><div class="b out f">Hecho.<i class="t">9:04<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Perfecto. Lo marco como hecho.<i class="t">9:04</i></div></div>
+<div class="wi"><div class="wp"><span>Mensaje</span></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div>
+</article>
+<article class="chat-card">
+<div class="chat-head"><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="chat-id"><b>Ziff</b><small>Mensaje diario</small></div><time>7:02</time></div>
+<div class="wb"><div class="d">Hoy</div><div class="b in f">Buenos días. Este es tu día:<i class="t">7:00</i></div><div class="b in f"><b>9:00</b> Reunión con Andrea<br><b>12:30</b> Almuerzo con mamá<br><b>4:00 p. m.</b> Dentista<i class="t">7:00</i></div><div class="b in f"><b>Correo importante:</b> Notaría 12, documentos listos para firma.<i class="t">7:00</i></div><div class="b out f">Gracias.<i class="t">7:02<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Nada más. Que tengas buen día.<i class="t">7:02</i></div></div>
+<div class="wi"><div class="wp"><span>Mensaje</span></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section class="logos" aria-label="Funciona con las herramientas que ya usas">
+<div class="shell">
+<p class="logo-label">Funciona con lo que ya usas</p>
+<ul class="logo-row">
+<li class="logo-item"><svg class="logo-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</li>
+<li class="logo-item"><svg class="logo-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#mail"/></svg>Gmail</li>
+<li class="logo-item"><svg class="logo-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#cal"/></svg>Google Calendar</li>
+<li class="logo-item"><svg class="logo-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#device"/></svg>iPhone</li>
+<li class="logo-item"><svg class="logo-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#android"/></svg>Android</li>
+<li class="logo-item"><svg class="logo-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#globe"/></svg>Web</li>
+</ul>
+</div>
+</section>
+<section class="section" id="capacidades" aria-labelledby="cap-title">
+<div class="shell">
+<div class="sec-head">
+<div class="sec-head-l">
+<h2 class="display" id="cap-title"><span class="dim">Todo lo que necesitas</span><br>en un solo chat.</h2>
+<div class="sec-head-cta"><a class="btn btn-dark" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20Ziff" target="_blank" rel="noopener">Empezar ahora <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="sec-head-r"><p>Cuatro cosas, bien hechas. Sin menús nuevos, sin otra app que abrir y sin hojas de cálculo para recordar.</p></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Capacidades de Ziff">
+<button type="button" class="tab" id="tab-recordatorios" role="tab" aria-selected="true" aria-controls="panel-recordatorios" tabindex="0">Recordatorios</button>
+<button type="button" class="tab" id="tab-otros" role="tab" aria-selected="false" aria-controls="panel-otros" tabindex="-1">A otros</button>
+<button type="button" class="tab" id="tab-correo" role="tab" aria-selected="false" aria-controls="panel-correo" tabindex="-1">Correo</button>
+<button type="button" class="tab" id="tab-calendario" role="tab" aria-selected="false" aria-controls="panel-calendario" tabindex="-1">Calendario</button>
+</div>
+<section class="tab-panel" id="panel-recordatorios" role="tabpanel" aria-labelledby="tab-recordatorios" tabindex="0">
+<div class="tab-copy">
+<h3>Nada se te vuelve a olvidar.</h3>
+<p>Pídelo como se te ocurra: texto, nota de voz o foto de la invitación. Ziff entiende la fecha, la hora y si se repite.</p>
+<a class="tab-link" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20los%20recordatorios%20de%20Ziff" target="_blank" rel="noopener">Empezar con recordatorios <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+<ul class="tab-checks">
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Recordatorios únicos o recurrentes, a tu ritmo.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Cambia la hora escribiendo o con un audio.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Hasta 200 recordatorios activos en el plan Plus.</span></li>
+</ul>
+</div>
+<div class="tab-visual">
+<div class="dev"><div class="ph" role="img" aria-label="Chat de WhatsApp con Ziff para crear un recordatorio"><div class="sc"><i class="cam"></i><div class="sbar"><b>8:13</b><svg viewBox="0 0 62 12" aria-hidden="true"><use href="#sb"/></svg></div><div class="wh"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#back"/></svg><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="nm"><b>Ziff</b><small>en línea</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#call"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg></div><div class="wb"><div class="d">Hoy</div><div class="b in f">Dime qué quieres que no se te olvide.<i class="t">8:11</i></div><div class="b out f">Recuérdame pagar el arriendo todos los 5 a las 9.<i class="t">8:12<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Listo. Te lo recuerdo <b>todos los 5</b> de cada mes a las 9:00.<i class="t">8:12</i></div><div class="b out f">¿Puedo cambiarlo después?<i class="t">8:13<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Sí. Me escribes y lo muevo.<i class="t">8:13</i></div></div><div class="wi"><div class="wp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#emo"/></svg><span>Mensaje</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#clip"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cam"/></svg></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div><div class="gb"></div></div></div></div>
+</div>
+</section>
+<section class="tab-panel" id="panel-otros" role="tabpanel" aria-labelledby="tab-otros" tabindex="0" hidden>
+<div class="tab-copy">
+<h3>Tú avisas el lunes. Carlos se entera el viernes.</h3>
+<p>Guarda los números de tu gente. Ziff les escribe de tu parte, con tus palabras y a la hora exacta.</p>
+<a class="tab-link" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20que%20Ziff%20le%20escriba%20a%20mis%20contactos" target="_blank" rel="noopener">Probar con un contacto <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+<ul class="tab-checks">
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Recordatorios a los contactos que tú elijas.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Mensajes con tu nombre, uno a uno.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Hasta 150 mensajes al mes en el plan Plus.</span></li>
+</ul>
+</div>
+<div class="tab-visual">
+<div class="dev"><div class="ph" role="img" aria-label="Chat de WhatsApp donde Ziff guarda un contacto y programa un mensaje"><div class="sc"><i class="cam"></i><div class="sbar"><b>10:03</b><svg viewBox="0 0 62 12" aria-hidden="true"><use href="#sb"/></svg></div><div class="wh"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#back"/></svg><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="nm"><b>Ziff</b><small>en línea</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#call"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg></div><div class="wb"><div class="d">Hoy</div><div class="b out f">Guarda a Carlos 300 123 4567.<i class="t">10:02<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Guardado. <b>Carlos</b> · +57 300 123 4567.<i class="t">10:02</i></div><div class="b out f">Recuérdale el viernes a las 2 que tiene cita a las 3.<i class="t">10:03<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Hecho. El viernes a las 2:00 p. m. le escribo a <b>Carlos</b>.<i class="t">10:03</i></div></div><div class="wi"><div class="wp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#emo"/></svg><span>Mensaje</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#clip"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cam"/></svg></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div><div class="gb"></div></div></div></div>
+</div>
+</section>
+<section class="tab-panel" id="panel-correo" role="tabpanel" aria-labelledby="tab-correo" tabindex="0" hidden>
+<div class="tab-copy">
+<h3>Mil correos. Tres importan.</h3>
+<p>Conecta tu Gmail y pídele a Ziff que busque, resuma o destaque lo que sí necesitas ver. El resto puede esperar.</p>
+<a class="tab-link" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20conectar%20mi%20Gmail%20a%20Ziff" target="_blank" rel="noopener">Conectar mi Gmail <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+<ul class="tab-checks">
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Resúmenes de los correos que importan.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Busca por remitente, tema o palabra clave.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Desconecta tu cuenta cuando quieras.</span></li>
+</ul>
+</div>
+<div class="tab-visual">
+<div class="gm-card" role="img" aria-label="Bandeja de entrada de Gmail con tres correos importantes">
+<div class="gm-top">
+<svg class="gm-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M2 6.5v11h3V9.2z"/><path fill="#34a853" d="M19 17.5h3v-11l-3 2.7z"/><path fill="#fbbc04" d="M5 9.2V6.2L12 11.4l7-5.2v3L12 14.4z"/><path fill="#ea4335" d="M2 6.5 5 9.2V6.2L3.7 5.2A1.6 1.6 0 0 0 2 6.5z"/><path fill="#c5221f" d="M22 6.5a1.6 1.6 0 0 0-1.7-1.3L19 6.2v3z"/></svg>
+<span class="gm-brand">Gmail</span>
+<span class="gm-search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#globe"/></svg><span>Buscar correo</span></span>
+<span class="gm-me">L</span>
+</div>
+<div class="gm-bar"><b>Recibidos</b><span class="gm-badge">3 importantes</span><span class="gm-count">1–9 de 48</span></div>
+<ul class="gm-list">
+<li class="on"><span class="gm-ck"></span><span class="gm-star" aria-hidden="true">☆</span><span class="gm-from">Notaría 12</span><div class="gm-txt"><b>Documentos listos para firma</b><span> · Puedes pasar antes del viernes</span></div><time>7:12</time></li>
+<li class="on"><span class="gm-ck"></span><span class="gm-star" aria-hidden="true">☆</span><span class="gm-from">Colegio San José</span><div class="gm-txt"><b>Reunión de padres</b><span> · Este jueves a las 6:00 p. m.</span></div><time>6:40</time></li>
+<li class="on"><span class="gm-ck"></span><span class="gm-star" aria-hidden="true">☆</span><span class="gm-from">Seguros Andina</span><div class="gm-txt"><b>Tu póliza vence el 15</b><span> · Renueva a tiempo</span></div><time>5:50</time></li>
+<li><span class="gm-ck"></span><span class="gm-star" aria-hidden="true">☆</span><span class="gm-from">Mercado Libre</span><div class="gm-txt"><b>Tu pedido está en camino</b><span> · Llega mañana antes de las 6</span></div><time>4:20</time></li>
+<li><span class="gm-ck"></span><span class="gm-star" aria-hidden="true">☆</span><span class="gm-from">Universidad</span><div class="gm-txt"><b>Horarios del próximo semestre</b><span> · Ya están publicados</span></div><time>ayer</time></li>
+<li><span class="gm-ck"></span><span class="gm-star" aria-hidden="true">☆</span><span class="gm-from">Notion</span><div class="gm-txt"><b>Tu resumen semanal</b><span> · Esto es lo que avanzaste</span></div><time>3 dic</time></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="tab-panel" id="panel-calendario" role="tabpanel" aria-labelledby="tab-calendario" tabindex="0" hidden>
+<div class="tab-copy">
+<h3>Tu semana, sin abrir otra app.</h3>
+<p>Consulta qué tienes el lunes y crea eventos hablando. Ziff lo escribe en tu calendario y te lo recuerda a tiempo.</p>
+<a class="tab-link" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20conectar%20mi%20calendario%20a%20Ziff" target="_blank" rel="noopener">Probar el calendario <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+<ul class="tab-checks">
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Consulta tu agenda desde WhatsApp.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Crea y mueve eventos por chat.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Aviso diario a la hora que elijas.</span></li>
+</ul>
+</div>
+<div class="tab-visual">
+<div class="gcal-card" role="img" aria-label="Google Calendar en vista de mes con eventos de Ziff">
+<div class="gcal-top">
+<svg class="gcal-logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="32" rx="4" fill="#fff" stroke="#4285f4" stroke-width="4"/><path fill="#4285f4" d="M7 17h34v6H7z"/><path fill="#34a853" d="M7 37v-6h6v6z"/><path fill="#fbbc04" d="M41 17h-6v6h6z" opacity=".85"/><path fill="#ea4335" d="M41 37v-6h-6v6z" opacity=".85"/><text x="24" y="34" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#1967d2">31</text></svg>
+<span class="gcal-brand">Calendario</span>
+<span class="gcal-spacer"></span>
+<span class="gcal-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#search"/></svg></span>
+<span class="gcal-me">L</span>
+<span class="gcal-create"><span class="gcal-plus">+</span>Crear</span>
+</div>
+<div class="gcal-toolbar">
+<span class="gcal-today">Hoy</span>
+<span class="gcal-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+<span class="gcal-title">diciembre de 2026</span>
+<span class="gcal-view">Mes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+</div>
+<div class="gcal-dows"><span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span><span>DOM</span></div>
+<div class="gcal-grid">
+<div class="gcal-cell out"><span class="gcal-date">30</span></div><div class="gcal-cell"><span class="gcal-date">1</span></div><div class="gcal-cell"><span class="gcal-date">2</span></div><div class="gcal-cell"><span class="gcal-date">3</span></div><div class="gcal-cell"><span class="gcal-date">4</span></div><div class="gcal-cell"><span class="gcal-date">5</span></div><div class="gcal-cell"><span class="gcal-date">6</span></div>
+<div class="gcal-cell today"><span class="gcal-date">7</span><span class="gcal-chip blue">9:00 Andrea</span><span class="gcal-chip green">4:00 Dentista</span></div><div class="gcal-cell"><span class="gcal-date">8</span><span class="gcal-chip blue">3:00 Carlos</span></div><div class="gcal-cell"><span class="gcal-date">9</span></div><div class="gcal-cell"><span class="gcal-date">10</span></div><div class="gcal-cell"><span class="gcal-date">11</span></div><div class="gcal-cell"><span class="gcal-date">12</span><span class="gcal-chip red">Cumpleaños mamá</span></div><div class="gcal-cell"><span class="gcal-date">13</span></div>
+<div class="gcal-cell"><span class="gcal-date">14</span></div><div class="gcal-cell"><span class="gcal-date">15</span><span class="gcal-chip yellow">Póliza vence</span></div><div class="gcal-cell"><span class="gcal-date">16</span></div><div class="gcal-cell"><span class="gcal-date">17</span></div><div class="gcal-cell"><span class="gcal-date">18</span><span class="gcal-chip green">Cena de fin de año</span></div><div class="gcal-cell"><span class="gcal-date">19</span></div><div class="gcal-cell"><span class="gcal-date">20</span></div>
+<div class="gcal-cell"><span class="gcal-date">21</span></div><div class="gcal-cell"><span class="gcal-date">22</span></div><div class="gcal-cell"><span class="gcal-date">23</span></div><div class="gcal-cell"><span class="gcal-date">24</span></div><div class="gcal-cell"><span class="gcal-date">25</span></div><div class="gcal-cell"><span class="gcal-date">26</span></div><div class="gcal-cell"><span class="gcal-date">27</span></div>
+<div class="gcal-cell"><span class="gcal-date">28</span></div><div class="gcal-cell"><span class="gcal-date">29</span></div><div class="gcal-cell"><span class="gcal-date">30</span></div><div class="gcal-cell"><span class="gcal-date">31</span></div><div class="gcal-cell out"><span class="gcal-date">1</span></div><div class="gcal-cell out"><span class="gcal-date">2</span></div><div class="gcal-cell out"><span class="gcal-date">3</span></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section class="section" id="dia" aria-labelledby="dia-title">
+<div class="shell">
+<div class="sec-head">
+<div class="sec-head-l">
+<h2 class="display" id="dia-title"><span class="dim">Dentro de cada</span><br>conversación.</h2>
+</div>
+<div class="sec-head-r"><p>Así se ve el producto por dentro: menos pantallas, menos copiar y pegar, y todo resuelto en el mismo hilo de WhatsApp.</p></div>
+</div>
+<div class="daily-bento">
+<article class="dcard dcard-voice">
+<div class="chat-head"><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="chat-id"><b>Ziff</b><small>en línea</small></div><time>8:13</time></div>
+<div class="wb"><div class="d">Hoy</div><div class="b out f vn-bubble"><span class="vn-row"><span class="vn-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn-bars" aria-hidden="true"><i style="--h:35%"></i><i style="--h:62%"></i><i style="--h:44%"></i><i style="--h:78%"></i><i style="--h:28%"></i><i style="--h:59%"></i><i style="--h:88%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:33%"></i><i style="--h:55%"></i><i style="--h:76%"></i></span><span class="vn-dur">0:07</span></span><i class="t">8:12<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Listo. Te recuerdo llamar al banco mañana a las 8:00.<i class="t">8:12</i></div><div class="b out f">Gracias.<i class="t">8:13<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div></div>
+<div class="wi"><div class="wp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#emo"/></svg><span>Mensaje</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#clip"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cam"/></svg></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div>
+</article>
+<article class="dcard dcard-image">
+<div class="chat-head"><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="chat-id"><b>Ziff</b><small>en línea</small></div><time>7:58</time></div>
+<div class="wb"><div class="d">Hoy</div><div class="b out f img-bubble"><img src="invitacion.jpg" alt="Invitación real al cumpleaños de Sofía sobre una mesa de madera"><i class="t">7:58<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Entendido: sábado 12, 4:00 p. m. · Casa de los abuelos.<i class="t">7:58</i></div></div>
+<div class="wi"><div class="wp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#emo"/></svg><span>Mensaje</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#clip"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cam"/></svg></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div>
+</article>
+<article class="dcard dcard-summary">
+<div class="chat-head"><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="chat-id"><b>Ziff</b><small>en línea</small></div><time>7:02</time></div>
+<div class="wb"><div class="d">Hoy</div><div class="b in f">Buenos días. Este es tu día:<i class="t">7:00</i></div><div class="b in f"><b>9:00</b> Reunión con Andrea<br><b>12:30</b> Almuerzo con mamá<br><b>4:00 p. m.</b> Dentista<i class="t">7:00</i></div><div class="b in f"><b>Correo importante:</b> Notaría 12, documentos listos para firma.<i class="t">7:00</i></div><div class="b out f">Gracias.<i class="t">7:02<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Que tengas buen día.<i class="t">7:02</i></div></div>
+<div class="wi"><div class="wp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#emo"/></svg><span>Mensaje</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#clip"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cam"/></svg></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div>
+</article>
+<article class="dcard dcard-privacy">
+<div class="chat-head"><span class="av"><img src="perrito.jpg" alt="">Z</span><div class="chat-id"><b>Ziff</b><small>en línea</small></div><time>9:15</time></div>
+<div class="wb"><div class="d">Hoy</div><div class="sy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#lock"/></svg>Tus chats están cifrados con TLS 1.2 o superior.</div><div class="b out f">¿Quién puede leer mis chats?<i class="t">9:14<svg class="tk" viewBox="0 0 16 10" aria-hidden="true"><use href="#ck"/></svg></i></div><div class="b in f">Solo tú. Nadie del equipo de ZIFRO los lee.<i class="t">9:14</i></div><div class="b in f">Gmail y calendario solo se conectan si tú lo autorizas.<i class="t">9:15</i></div></div>
+<div class="wi"><div class="wp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#emo"/></svg><span>Mensaje</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#clip"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cam"/></svg></div><div class="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic"/></svg></div></div>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="porque" aria-labelledby="porque-title">
+<div class="shell">
+<div class="sec-head">
+<div class="sec-head-l">
+<h2 class="display" id="porque-title"><span class="dim">Menos fricción.</span><br>Más cabeza libre.</h2>
+</div>
+<div class="sec-head-r"><p>Cuatro razones por las que Ziff termina siendo el contacto que más abres, sin sumar otra app a tu teléfono.</p></div>
+</div>
+<div class="cards cards-4">
+<article class="card"><div class="card-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#device"/></svg></div><h3>En todas partes</h3><p>Funciona en iPhone, Android y WhatsApp Web. La misma cuenta, el mismo hilo y los mismos recordatorios.</p></article>
+<article class="card"><div class="card-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg></div><h3>Sin instalar nada</h3><p>No hay app nueva ni contraseña que recordar. Le escribes a Ziff como a cualquier otro contacto.</p></article>
+<article class="card"><div class="card-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg></div><h3>Tú decides qué ve</h3><p>Conecta Gmail y calendario solo si quieres, y desconéctalos cuando quieras desde el mismo chat.</p></article>
+<article class="card"><div class="card-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wallet"/></svg></div><h3>Desde $19.900</h3><p>Menos que un tinto al día. Sin permanencia, sin cargos escondidos y cancelas cuando quieras.</p></article>
+</div>
+</div>
+</section>
+<section class="section" id="planes" aria-labelledby="planes-title">
+<div class="shell">
+<div class="sec-head">
+<div class="sec-head-l">
+<h2 class="display" id="planes-title"><span class="dim">Menos que un tinto</span><br>al día.</h2>
+</div>
+<div class="sec-head-r"><p>Tres planes, sin letra pequeña. Empiezas cuando quieras y cambias de plan el mismo día que lo necesites.</p></div>
+</div>
+<div class="price-grid">
+<article class="price">
+<h3>Esencial</h3>
+<p class="sub">Para no olvidar nada.</p>
+<div class="amount"><b>$19.900</b><span>/ mes</span></div>
+<p class="equiv">≈ $660 al día</p>
+<ul>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Recordatorios puntuales y periódicos.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Hasta 30 recordatorios activos.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Notas de voz e imágenes, 10 al mes.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Hasta 5 contactos guardados.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>20 mensajes al mes a otras personas.</span></li>
+</ul>
+<a class="btn btn-dark btn-block" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20el%20plan%20Esencial" target="_blank" rel="noopener">Empezar con Esencial</a>
+</article>
+<article class="price price-pop">
+<h3>Plus</h3>
+<p class="sub">Tu día, organizado.</p>
+<div class="amount"><b>$39.900</b><span>/ mes</span></div>
+<p class="equiv">≈ $1.330 al día</p>
+<ul>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Todo lo de Esencial.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Gmail: buscar, resumir y destacar correos.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Calendario: consultar y crear eventos.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Resumen diario con agenda y correos.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>200 recordatorios y 60 imágenes al mes.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>25 contactos y 150 mensajes a otros.</span></li>
+</ul>
+<a class="btn btn-light btn-block" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20el%20plan%20Plus" target="_blank" rel="noopener">Empezar con Plus</a>
+</article>
+<article class="price">
+<h3>Total</h3>
+<p class="sub">Para usarlo sin límites.</p>
+<div class="amount"><b>$79.900</b><span>/ mes</span></div>
+<p class="equiv">≈ $2.660 al día</p>
+<ul>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Todo lo de Plus.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Recordatorios activos ilimitados.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Imágenes ilimitadas.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Contactos ilimitados y 600 mensajes al mes.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span>Soporte prioritario por WhatsApp.</span></li>
+</ul>
+<a class="btn btn-dark btn-block" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20el%20plan%20Total" target="_blank" rel="noopener">Empezar con Total</a>
+</article>
+</div>
+<p class="price-note">Sin permanencia. Cambias de plan o cancelas cuando quieras.</p>
+</div>
+</section>
+<section class="section" id="preguntas" aria-labelledby="faq-title">
+<div class="shell">
+<div class="faq-grid">
+<div class="faq-side">
+<h2 class="display" id="faq-title"><span class="dim">Lo que más</span><br>nos preguntan.</h2>
+<p>¿Otra duda? Escríbenos a <a href="mailto:hola@zifro.co">hola@zifro.co</a> y te respondemos en menos de 24 horas.</p>
+</div>
+<div class="faq">
+<details open><summary>¿Tengo que instalar algo?</summary><p>No. Ziff vive en tu WhatsApp: le escribes como a cualquier contacto. Funciona en tu teléfono, en WhatsApp Web y en la app de escritorio.</p></details>
+<details><summary>¿Mis mensajes son privados?</summary><p>Tus mensajes viajan cifrados (TLS 1.2 o superior) y ninguna persona de ZIFRO los lee. Lo explicamos paso a paso en la <a href="politica-de-privacidad.html#cifrado">política de privacidad</a>.</p></details>
+<details><summary>¿Cómo conecto mi Gmail y mi calendario?</summary><p>Autorizas el acceso desde tu cuenta de Google y puedes desconectarlo cuando quieras. Ziff solo los usa cuando se lo pides.</p></details>
+<details><summary>¿Puedo cambiar de plan?</summary><p>Sí, cuando quieras. Escríbenos por WhatsApp y lo ajustamos el mismo día, sin permanencia ni penalizaciones.</p></details>
+</div>
+</div>
+</div>
+</section>
+<section class="cta" id="empezar" aria-labelledby="cta-title">
+<div class="shell">
+<div class="cta-grid">
+<div>
+<h2 id="cta-title"><span class="dim">Empieza hoy.</span><br>Se te olvida lo demás.</h2>
+<p class="cta-sub">Le escribes a Ziff una vez y listo. Sin instalar nada, sin permanencia y sin otra app que revisar.</p>
+<div class="cta-actions">
+<a class="btn btn-light" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20Ziff" target="_blank" rel="noopener">Empezar ahora <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn btn-ghost" href="#planes">Ver planes</a>
+</div>
+</div>
+<div class="cta-chat">
+<div class="cta-chat-top"><span class="av"><img src="perrito.jpg" alt=""></span><div><b>Ziff</b><small>en línea</small></div></div>
+<div class="cta-chat-body"><p>Hola. Soy Ziff.</p><p>¿Qué quieres que no se te olvide?</p><p class="out">El arriendo, las reuniones y los cumpleaños.</p><p>De una. Empecemos.</p></div>
+<div class="cta-chat-foot"><a class="btn btn-dark btn-block" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20empezar%20con%20Ziff" target="_blank" rel="noopener">Empezar con Ziff <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="shell">
+<div class="foot-top">
+<div class="foot-brand">
+<b>ZIFRO</b>
+<p>Tu asistente personal en WhatsApp. Recuerda por ti, escribe a los tuyos y te organiza el día.</p>
+<a class="foot-mail" href="mailto:hola@zifro.co">hola@zifro.co</a>
+</div>
+<div class="foot-nav">
+<div><h4>Producto</h4><a href="ziff.html">Ziff</a><a href="#capacidades">Capacidades</a><a href="#planes">Precios</a><a href="#preguntas">Preguntas</a></div>
+<div><h4>Empresa</h4><a href="ventas.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="mailto:hola@zifro.co">Contacto</a></div>
+<div><h4>Legal</h4><a href="politica-de-privacidad.html">Política de privacidad</a><a href="terminos-y-condiciones.html">Términos y condiciones</a></div>
+</div>
+</div>
+<div class="foot-bottom"><span>© 2026 Zifro. Hecho en Colombia para el mundo.</span><nav><a href="politica-de-privacidad.html">Privacidad</a><a href="terminos-y-condiciones.html">Términos</a><a href="mailto:hola@zifro.co">hola@zifro.co</a></nav></div>
+</div>
+</footer>
+<a class="wa-fab" href="https://wa.me/573005771152?text=Hola%20ZIFRO%2C%20quiero%20hablar%20con%20Ziff" target="_blank" rel="noopener" aria-label="Hablar con Ziff por WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
+<script>
+(function(){
+var hd=document.getElementById('hd');
+var onScroll=function(){hd.classList.toggle('scrolled',window.scrollY>8)};
+addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+var tabs=Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+var panels=Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+var tabSection=document.getElementById('capacidades');
+var reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tabTimer=null,tabVisible=false;
+function activeTab(){return tabs.filter(function(t){return t.getAttribute('aria-selected')==='true';})[0]||tabs[0];}
+function select(tab){
+tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+panels.forEach(function(p){p.hidden=p.id!==tab.getAttribute('aria-controls');});
+var panel=document.getElementById(tab.getAttribute('aria-controls'));
+if(panel){panel.classList.remove('is-entering');void panel.offsetWidth;panel.classList.add('is-entering');}
+}
+function nextTab(){var current=activeTab();var i=tabs.indexOf(current);select(tabs[(i+1)%tabs.length]);}
+function canAuto(){return !reduceMotion&&tabVisible&&tabs.length>1&&!(tabSection&&tabSection.matches(':hover'))&&!(tabSection&&tabSection.contains(document.activeElement));}
+function startTabAuto(){if(tabTimer||!canAuto())return;tabTimer=setInterval(nextTab,6000);}
+function stopTabAuto(){if(tabTimer){clearInterval(tabTimer);tabTimer=null;}}
+tabs.forEach(function(t,i){
+t.addEventListener('click',function(){select(t);stopTabAuto();startTabAuto();});
+t.addEventListener('keydown',function(e){
+if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'&&e.key!=='Home'&&e.key!=='End')return;
+e.preventDefault();
+var next;
+if(e.key==='Home')next=tabs[0];
+else if(e.key==='End')next=tabs[tabs.length-1];
+else next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+next.focus();
+select(next);
+});
+});
+if(tabSection){
+tabSection.addEventListener('mouseenter',stopTabAuto);
+tabSection.addEventListener('mouseleave',startTabAuto);
+tabSection.addEventListener('focusin',stopTabAuto);
+tabSection.addEventListener('focusout',function(){setTimeout(startTabAuto,0);});
+}
+if('IntersectionObserver' in window){
+var tabObserver=new IntersectionObserver(function(entries){tabVisible=entries[0].isIntersecting;if(tabVisible)startTabAuto();else stopTabAuto();},{threshold:.25});
+tabObserver.observe(tabSection||tabs[0]);
+}else{tabVisible=true;startTabAuto();}
+})();
+</script>
+</body>
+</html>

@@ -21,6 +21,11 @@ const nextConfig = {
         destination: "/ziff",
         permanent: true,
       },
+      {
+        source: "/ziff2.html",
+        destination: "/ziff2",
+        permanent: true,
+      },
     ]
   },
   async rewrites() {
@@ -33,6 +38,10 @@ const nextConfig = {
         {
           source: "/ziff",
           destination: "/ziff.html",
+        },
+        {
+          source: "/ziff2",
+          destination: "/ziff2.html",
         },
       ],
       afterFiles: [],
